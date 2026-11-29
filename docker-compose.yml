@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: agendaflow
+      POSTGRES_PASSWORD: agendaflow
+      POSTGRES_DB: agendaflow
+    ports:
+      - "5442:5432"
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agendaflow"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres:
