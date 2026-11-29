@@ -107,7 +107,7 @@ export async function createAppointmentAction(
 ): Promise<ActionResult<{ appointmentId: string }>> {
   const parsed = bookingSchema.safeParse(data)
   if (!parsed.success) {
-    return { success: false, error: parsed.error.errors[0].message }
+    return { success: false, error: parsed.error.issues[0].message }
   }
 
   const { professionalId, serviceId, clientName, clientEmail, clientPhone, clientNotes, date, time } =

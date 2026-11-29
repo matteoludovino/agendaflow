@@ -1,13 +1,13 @@
 import { z } from "zod"
 
 export const bookingSchema = z.object({
-  professionalId: z.string().cuid("ID inválido"),
-  serviceId: z.string().cuid("Serviço inválido"),
+  professionalId: z.cuid("ID inválido"),
+  serviceId: z.cuid("Serviço inválido"),
   clientName: z
     .string()
     .min(2, "Nome deve ter ao menos 2 caracteres")
     .max(80, "Nome muito longo"),
-  clientEmail: z.string().email("E-mail inválido"),
+  clientEmail: z.email("E-mail inválido"),
   clientPhone: z
     .string()
     .max(20, "Telefone inválido")

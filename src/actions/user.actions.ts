@@ -19,7 +19,7 @@ export async function updateProfileAction(formData: FormData): Promise<ActionRes
     timezone: formData.get("timezone"),
   })
 
-  if (!parsed.success) return { success: false, error: parsed.error.errors[0].message }
+  if (!parsed.success) return { success: false, error: parsed.error.issues[0].message }
 
   await prisma.user.update({
     where: { id: session.user.id },
@@ -48,7 +48,7 @@ export async function updateProfileSettingsAction(
     bookingBuffer: formData.get("bookingBuffer"),
   })
 
-  if (!parsed.success) return { success: false, error: parsed.error.errors[0].message }
+  if (!parsed.success) return { success: false, error: parsed.error.issues[0].message }
 
   await prisma.user.update({
     where: { id: session.user.id },

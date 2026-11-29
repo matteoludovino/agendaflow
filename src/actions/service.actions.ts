@@ -47,7 +47,7 @@ export async function createServiceAction(
   })
 
   if (!parsed.success) {
-    return { success: false, error: parsed.error.errors[0].message }
+    return { success: false, error: parsed.error.issues[0].message }
   }
 
   const maxOrder = await prisma.service.aggregate({
@@ -86,7 +86,7 @@ export async function updateServiceAction(
   })
 
   if (!parsed.success) {
-    return { success: false, error: parsed.error.errors[0].message }
+    return { success: false, error: parsed.error.issues[0].message }
   }
 
   const service = await prisma.service.update({

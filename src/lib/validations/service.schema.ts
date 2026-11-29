@@ -11,12 +11,12 @@ export const serviceSchema = z.object({
     .optional()
     .transform((v) => v ?? ""),
   duration: z.coerce
-    .number({ invalid_type_error: "Duração inválida" })
+    .number({ error: "Duração inválida" })
     .int("Duração deve ser número inteiro")
     .min(15, "Mínimo de 15 minutos")
     .max(480, "Máximo de 8 horas (480 minutos)"),
   price: z.coerce
-    .number({ invalid_type_error: "Preço inválido" })
+    .number({ error: "Preço inválido" })
     .min(0, "Preço não pode ser negativo")
     .max(99999, "Preço muito alto"),
   color: z
@@ -26,7 +26,7 @@ export const serviceSchema = z.object({
 })
 
 export const reorderSchema = z.object({
-  ids: z.array(z.string().cuid()).min(1),
+  ids: z.array(z.cuid()).min(1),
 })
 
 export type ServiceInput = z.infer<typeof serviceSchema>
