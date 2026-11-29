@@ -16,18 +16,13 @@ const PLAN_ORDER = ["FREE", "PRO", "BUSINESS"] as const
 const COMPARISON_ROWS = [
   { label: "Serviços cadastrados", free: "Até 3",    pro: "Ilimitados", business: "Ilimitados" },
   { label: "Agendamentos/mês",     free: "20",       pro: "200",        business: "Ilimitados" },
-  { label: "Slug personalizado",   free: false,      pro: true,         business: true         },
-  { label: "E-mails de lembrete",  free: false,      pro: true,         business: true         },
-  { label: "Analytics",            free: false,      pro: true,         business: true         },
+  { label: "Link personalizado",   free: false,      pro: true,         business: true         },
   { label: "Sem marca AgendaFlow", free: false,      pro: true,         business: true         },
-  { label: "CRM de clientes",      free: false,      pro: false,        business: true         },
-  { label: "Suporte prioritário",  free: false,      pro: false,        business: true         },
-  { label: "API de integração",    free: false,      pro: false,        business: true         },
 ]
 
 const HIGHLIGHTS: Record<string, string> = {
   PRO:      "Ideal para autônomos que levam a sério",
-  BUSINESS: "Para quem gerencia equipe ou studio",
+  BUSINESS: "Para agendas cheias, sem limite mensal",
 }
 
 export default async function UpgradePage({
@@ -217,7 +212,7 @@ export default async function UpgradePage({
         <div className="grid gap-4 sm:grid-cols-2 text-sm text-muted-foreground">
           <div><p className="font-medium text-foreground mb-1">Como funciona a cobrança?</p><p>Mensalidade recorrente processada pelo Stripe. Cancele a qualquer momento sem multa.</p></div>
           <div><p className="font-medium text-foreground mb-1">Posso trocar de plano?</p><p>Sim. Acesse &ldquo;Gerenciar assinatura&rdquo; para fazer upgrade, downgrade ou cancelar via portal Stripe.</p></div>
-          <div><p className="font-medium text-foreground mb-1">Quais formas de pagamento?</p><p>Cartão de crédito e débito (Visa, Mastercard, Amex). Pix disponível em breve.</p></div>
+          <div><p className="font-medium text-foreground mb-1">Quais formas de pagamento?</p><p>Cartão, no checkout do Stripe.</p></div>
           <div><p className="font-medium text-foreground mb-1">E se eu cancelar?</p><p>Você mantém acesso ao plano até o fim do período pago. Depois volta ao Free automaticamente.</p></div>
         </div>
       </div>
@@ -225,7 +220,7 @@ export default async function UpgradePage({
       <p className="text-center text-xs text-muted-foreground">
         Pagamentos processados com segurança pelo{" "}
         <a href="https://stripe.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">Stripe</a>
-        {" "}· Seus dados nunca ficam armazenados em nossos servidores
+        {" "}· Os dados do cartão ficam com o Stripe, nunca nos nossos servidores
       </p>
     </div>
   )

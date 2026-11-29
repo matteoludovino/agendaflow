@@ -1,12 +1,9 @@
+/** What each plan allows. Only what the app enforces belongs here, and in the features lists. */
 export interface PlanLimits {
   services: number
   appointmentsPerMonth: number
   customSlug: boolean
-  reminderEmails: boolean
-  analytics: boolean
-  prioritySupport: boolean
   removeAgendaflowBranding: boolean
-  clientsPage: boolean
 }
 
 export interface PlanConfig {
@@ -32,17 +29,13 @@ export const PLANS: Record<string, PlanConfig> = {
       "20 agendamentos/mês",
       "Página pública de agendamento",
       "E-mail de confirmação",
-      "Slug padrão (agendaflow.com/nome)",
+      "Link com o seu nome",
     ],
     limits: {
       services: 3,
       appointmentsPerMonth: 20,
       customSlug: false,
-      reminderEmails: false,
-      analytics: false,
-      prioritySupport: false,
       removeAgendaflowBranding: false,
-      clientsPage: false,
     },
   },
   PRO: {
@@ -55,45 +48,31 @@ export const PLANS: Record<string, PlanConfig> = {
     features: [
       "Serviços ilimitados",
       "200 agendamentos/mês",
-      "Slug personalizado",
-      "E-mails de lembrete automáticos",
-      "Analytics básico",
-      "Sem marca AgendaFlow",
+      "Link personalizado",
+      "Sua página sem a marca AgendaFlow",
     ],
     limits: {
       services: -1,
       appointmentsPerMonth: 200,
       customSlug: true,
-      reminderEmails: true,
-      analytics: true,
-      prioritySupport: false,
       removeAgendaflowBranding: true,
-      clientsPage: false,
     },
   },
   BUSINESS: {
     id: "BUSINESS",
     name: "Business",
     price: 99,
-    description: "Para quem gerencia uma equipe",
+    description: "Para agendas cheias, sem limite mensal",
     stripePriceId: process.env.STRIPE_BUSINESS_PRICE_ID ?? "",
     features: [
       "Tudo do Pro",
       "Agendamentos ilimitados",
-      "CRM de clientes",
-      "Relatórios avançados",
-      "Suporte prioritário",
-      "API de integração",
     ],
     limits: {
       services: -1,
       appointmentsPerMonth: -1,
       customSlug: true,
-      reminderEmails: true,
-      analytics: true,
-      prioritySupport: true,
       removeAgendaflowBranding: true,
-      clientsPage: true,
     },
   },
 }

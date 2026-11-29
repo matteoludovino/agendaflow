@@ -1,6 +1,5 @@
 "use client"
 
-import Link from "next/link"
 import { useState, useTransition } from "react"
 import { Loader2 } from "lucide-react"
 import { toast } from "sonner"
@@ -163,14 +162,6 @@ export function BookingForm({
           "Confirmar agendamento"
         )}
       </button>
-
-      <p className="text-center text-xs text-muted-foreground">
-        Ao confirmar, você concorda com os{" "}
-        <Link href="/terms" className="underline hover:text-foreground">
-          termos de uso
-        </Link>{" "}
-        do AgendaFlow.
-      </p>
     </form>
   )
 }

@@ -5,7 +5,7 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { PageHeader } from "@/components/shared/index"
 import { getPlanLabel } from "@/lib/constants/plans"
-import { User, CreditCard, Bell, Puzzle, ChevronRight, Crown } from "lucide-react"
+import { User, CreditCard, Bell, ChevronRight, Crown } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export const metadata: Metadata = { title: "Configurações" }
@@ -42,13 +42,6 @@ export default async function SettingsPage() {
       label:       "Notificações",
       description: "Central de alertas e avisos",
       badge:       null,
-    },
-    {
-      href:        "/dashboard/settings/integrations",
-      icon:        Puzzle,
-      label:       "Integrações",
-      description: "Google Calendar, WhatsApp e mais",
-      badge:       "Em breve",
     },
   ]
 

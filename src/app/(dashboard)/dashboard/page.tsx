@@ -6,7 +6,7 @@ import { StatsCard } from "@/components/dashboard/StatsCard"
 import { PageHeader } from "@/components/shared/index"
 import { StatusBadge } from "@/components/shared/index"
 import { formatCurrency, formatDateTime } from "@/lib/utils"
-import { Calendar, DollarSign, Users, TrendingUp, Plus, ArrowRight } from "lucide-react"
+import { Calendar, DollarSign, Users, TrendingUp, ExternalLink, ArrowRight } from "lucide-react"
 import { todayIn, zonedDayRange, zonedMonthRange } from "@/lib/time"
 import type { Metadata } from "next"
 
@@ -14,9 +14,9 @@ export const metadata: Metadata = { title: "Dashboard" }
 
 async function getDashboardData(userId: string) {
   const now = new Date()
-  const { timezone } = await prisma.user.findUniqueOrThrow({
+  const { timezone, slug } = await prisma.user.findUniqueOrThrow({
     where: { id: userId },
-    select: { timezone: true },
+    select: { timezone: true, slug: true },
   })
   const today = zonedDayRange(todayIn(timezone, now), timezone)
   const month = zonedMonthRange(now, timezone)
@@ -86,6 +86,7 @@ async function getDashboardData(userId: string) {
 
   return {
     timezone,
+    slug,
     todayCount,
     monthRevenue: monthRevenue._sum.price ?? 0,
     uniqueClients: uniqueClients.length,
@@ -109,11 +110,12 @@ export default async function DashboardPage() {
         description="Aqui está um resumo da sua agenda hoje."
         action={
           <Link
-            href="/dashboard/appointments/new"
+            href={`/${data.slug}`}
+            target="_blank"
             className="flex items-center gap-2 rounded-md bg-primary px-3 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
           >
-            <Plus className="h-4 w-4" />
-            Novo agendamento
+            <ExternalLink className="h-4 w-4" />
+            Minha página
           </Link>
         }
       />

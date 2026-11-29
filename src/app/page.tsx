@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Sora } from "next/font/google"
-import { Calendar, Clock, Bell, BarChart2, Shield, Zap, CheckCircle2, ArrowRight, Star, Check, Globe } from "lucide-react"
+import { Calendar, Clock, Bell, BarChart2, Shield, Zap, CheckCircle2, ArrowRight, Check, Globe } from "lucide-react"
 import { PLANS } from "@/lib/constants/plans"
 import { cn } from "@/lib/utils"
 import type { Metadata } from "next"
@@ -16,22 +16,16 @@ const sora = Sora({ subsets: ["latin"], weight: ["400","600","700","800"], varia
 const FEATURES = [
   { icon: Calendar, title: "Página pública de agendamento", description: "Seu cliente acessa, escolhe o serviço e agenda sozinho — sem você precisar responder uma mensagem." },
   { icon: Clock, title: "Controle de disponibilidade", description: "Defina seus horários, bloqueie datas e configure intervalos entre atendimentos com total flexibilidade." },
-  { icon: Bell, title: "Lembretes automáticos", description: "E-mails de confirmação e lembrete enviados automaticamente. Menos faltas, mais previsibilidade." },
-  { icon: BarChart2, title: "Painel de métricas", description: "Acompanhe seus agendamentos, receita estimada e taxa de ocupação em um único lugar." },
-  { icon: Globe, title: "Link personalizado", description: "Compartilhe agendaflow.com/seunome no Instagram, WhatsApp ou cartão de visita. Simples assim." },
-  { icon: Shield, title: "Pagamentos pelo Stripe", description: "Cobranças processadas com segurança. Sem burocracia, sem taxa de adesão, sem surpresas." },
+  { icon: Bell, title: "Confirmação por e-mail", description: "A cada novo agendamento, você e seu cliente recebem um e-mail com o serviço, a data e o horário." },
+  { icon: BarChart2, title: "Painel de métricas", description: "Agendamentos do dia, receita do mês, clientes atendidos e taxa de conclusão em um único lugar." },
+  { icon: Globe, title: "Seu link de agendamento", description: "Compartilhe no Instagram, no WhatsApp ou no cartão de visita. No Pro, você escolhe o endereço." },
+  { icon: Shield, title: "Assinatura pelo Stripe", description: "Sua assinatura é cobrada com segurança pelo Stripe. Sem taxa de adesão; cancele quando quiser." },
 ]
 
 const HOW_IT_WORKS = [
   { step: "01", title: "Crie seus serviços", description: "Cadastre o que você oferece, defina preços, duração e configure sua disponibilidade semanal." },
   { step: "02", title: "Compartilhe seu link", description: "Seu cliente acessa sua página pública e escolhe o melhor horário disponível para ele." },
   { step: "03", title: "Apareça e atenda", description: "Você recebe a notificação, o cliente recebe a confirmação. Sem mensagens de vai e vem." },
-]
-
-const TESTIMONIALS = [
-  { name: "Camila Rocha", role: "Nail designer", text: "Antes eu passava 30 minutos por dia confirmando horários no WhatsApp. Agora meus clientes agendam sozinhos às 2 da manhã se quiserem.", rating: 5 },
-  { name: "Rafael Mendes", role: "Personal trainer", text: "Minha taxa de no-show caiu pela metade depois dos lembretes automáticos. Não consigo mais imaginar trabalhar sem o AgendaFlow.", rating: 5 },
-  { name: "Dra. Priya Alves", role: "Nutricionista", text: "Simples, rápido e bonito. Meus clientes adoram o link de agendamento. Parece muito mais profissional do que o Google Forms.", rating: 5 },
 ]
 
 const PLAN_ORDER = ["FREE", "PRO", "BUSINESS"] as const
@@ -98,7 +92,7 @@ export default function HomePage() {
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-zinc-900 shadow-2xl shadow-black/50">
             <div className="flex items-center gap-2 border-b border-white/5 bg-zinc-900/80 px-4 py-3">
               <div className="flex gap-1.5"><span className="h-3 w-3 rounded-full bg-red-500/70" /><span className="h-3 w-3 rounded-full bg-yellow-500/70" /><span className="h-3 w-3 rounded-full bg-green-500/70" /></div>
-              <div className="mx-auto flex h-6 w-48 items-center justify-center rounded-md bg-white/5 px-3"><span className="text-xs text-zinc-500">agendaflow.com/seunome</span></div>
+              <div className="mx-auto flex h-6 w-48 items-center justify-center rounded-md bg-white/5 px-3"><span className="text-xs text-zinc-500">/seunome</span></div>
             </div>
             <div className="grid grid-cols-2 gap-px bg-white/5 sm:grid-cols-3">
               {[
@@ -123,7 +117,7 @@ export default function HomePage() {
 
       <section className="border-b border-zinc-100 bg-zinc-50 py-8">
         <div className="mx-auto max-w-5xl px-6">
-          <p className="mb-6 text-center text-sm font-semibold uppercase tracking-widest text-zinc-400">Adorado por profissionais autônomos do Brasil</p>
+          <p className="mb-6 text-center text-sm font-semibold uppercase tracking-widest text-zinc-400">Feito para profissionais autônomos</p>
           <div className="flex flex-wrap items-center justify-center gap-8 text-zinc-400">
             {["Cabeleireiros","Personal trainers","Nutricionistas","Psicólogos","Nail designers","Coaches"].map((p) => (
               <span key={p} className="flex items-center gap-2 text-sm font-medium"><CheckCircle2 className="h-4 w-4 text-indigo-500" />{p}</span>
@@ -164,24 +158,6 @@ export default function HomePage() {
                 <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-2xl font-bold text-indigo-400">{step}</div>
                 <h3 className="mb-2 font-semibold">{title}</h3>
                 <p className="text-sm leading-relaxed text-zinc-400">{description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <div className="mb-16 text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-indigo-600">Depoimentos</p>
-            <h2 className="text-4xl font-bold tracking-tight">Quem usa, não volta atrás</h2>
-          </div>
-          <div className="grid gap-6 sm:grid-cols-3">
-            {TESTIMONIALS.map(({ name, role, text, rating }) => (
-              <div key={name} className="card-hover rounded-2xl border border-zinc-100 bg-white p-6 shadow-sm">
-                <div className="mb-4 flex gap-0.5">{Array.from({ length: rating }).map((_, i) => <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />)}</div>
-                <p className="mb-5 text-sm leading-relaxed text-zinc-600">&ldquo;{text}&rdquo;</p>
-                <div><p className="font-semibold text-zinc-900">{name}</p><p className="text-xs text-zinc-400">{role}</p></div>
               </div>
             ))}
           </div>

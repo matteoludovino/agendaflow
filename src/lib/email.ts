@@ -56,7 +56,7 @@ function baseTemplate(content: string): string {
           <td style="padding:16px 32px;border-top:1px solid #f4f4f5;text-align:center;">
             <span style="color:#a1a1aa;font-size:12px;">
               Enviado por ${APP_CONFIG.name} &middot;
-              <a href="${APP_CONFIG.url}" style="color:#a1a1aa;">agendaflow.com.br</a>
+              <a href="${APP_CONFIG.url}" style="color:#a1a1aa;">${new URL(APP_CONFIG.url).host}</a>
             </span>
           </td>
         </tr>

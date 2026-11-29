@@ -134,17 +134,6 @@ export default function RegisterPage() {
           {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Criar conta grátis"}
         </button>
 
-        <p className="text-center text-xs text-muted-foreground">
-          Ao criar uma conta, você concorda com nossos{" "}
-          <Link href="/terms" className="underline hover:text-foreground">
-            Termos de Uso
-          </Link>{" "}
-          e{" "}
-          <Link href="/privacy" className="underline hover:text-foreground">
-            Política de Privacidade
-          </Link>
-          .
-        </p>
       </form>
 
       <p className="text-center text-sm text-muted-foreground">
