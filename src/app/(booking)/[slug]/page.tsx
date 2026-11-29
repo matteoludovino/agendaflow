@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { prisma } from "@/lib/prisma"
+import { canDo } from "@/lib/constants/plans"
 import { ProfessionalHeader } from "@/components/booking/ProfessionalHeader"
 import { ServiceCard } from "@/components/booking/ServiceCard"
 import { CalendarX } from "lucide-react"
@@ -14,14 +15,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const user = await prisma.user.findUnique({
     where: { slug },
-    select: { name: true, bio: true },
+    select: { name: true, bio: true, plan: true },
   })
 
   if (!user) return { title: "Profissional não encontrado" }
 
   return {
-    title: `Agendar com ${user.name}`,
-    description: user.bio ?? `Agende um horário com ${user.name} pelo AgendaFlow.`,
+    // The layout's title template reaches child pages only; this page is in the layout's own segment.
+    title: canDo(user.plan, "removeAgendaflowBranding")
+      ? { absolute: `Agendar com ${user.name}` }
+      : `Agendar com ${user.name}`,
+    description: user.bio ?? `Agende um horário com ${user.name}.`,
   }
 }
 
