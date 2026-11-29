@@ -240,7 +240,7 @@ export function ServiceList({ services, userPlan, serviceCount }: ServiceListPro
                       >
                         <span
                           className={cn(
-                            "pointer-events-none inline-block h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform",
+                            "pointer-events-none inline-block h-3.5 w-3.5 rounded-full bg-background shadow-sm transition-transform",
                             service.isActive ? "translate-x-4" : "translate-x-0.5"
                           )}
                         />

@@ -9,7 +9,7 @@ import { ManageSubscriptionButton } from "@/components/billing/ManageSubscriptio
 import { cn } from "@/lib/utils"
 import { Check, Crown, Zap, ArrowLeft, Shield, Star, Sparkles } from "lucide-react"
 
-export const metadata: Metadata = { title: "Upgrade de plano — AgendaFlow" }
+export const metadata: Metadata = { title: "Upgrade de plano" }
 
 const PLAN_ORDER = ["FREE", "PRO", "BUSINESS"] as const
 
