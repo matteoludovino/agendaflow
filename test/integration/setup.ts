@@ -1,0 +1,22 @@
+import { afterAll, beforeEach, vi } from "vitest"
+import { prisma } from "@/lib/prisma"
+
+// Emails are recorded, never sent.
+vi.mock("@/lib/email", () => ({
+  sendClientConfirmationEmail: vi.fn(async () => {}),
+  sendProfessionalNotificationEmail: vi.fn(async () => {}),
+}))
+
+beforeEach(async () => {
+  const tables = await prisma.$queryRaw<{ tablename: string }[]>`
+    SELECT tablename FROM pg_tables
+    WHERE schemaname = 'public' AND tablename <> '_prisma_migrations'`
+  await prisma.$executeRawUnsafe(
+    `TRUNCATE ${tables.map((t) => `"${t.tablename}"`).join(", ")} CASCADE`
+  )
+  vi.clearAllMocks()
+})
+
+afterAll(async () => {
+  await prisma.$disconnect()
+})
