@@ -9,6 +9,7 @@ import { Crown, Check, AlertCircle, Zap, ArrowRight } from "lucide-react"
 import { cn, formatDate } from "@/lib/utils"
 import { PLANS } from "@/lib/constants/plans"
 import { countAppointmentsInMonth } from "@/lib/usage"
+import { syncCustomer } from "@/lib/billing"
 
 export const metadata: Metadata = { title: "Faturamento" }
 
@@ -74,10 +75,20 @@ export default async function BillingPage({ searchParams }: PageProps) {
   const session = await auth()
   if (!session?.user?.id) redirect("/login")
 
-  const [{ user, serviceCount, appointmentCount }, resolvedParams] = await Promise.all([
-    getBillingData(session.user.id),
-    searchParams,
-  ])
+  const resolvedParams = await searchParams
+  // Back from Stripe Checkout: read the subscription now instead of waiting for the webhook.
+  if (resolvedParams.success === "true") {
+    const customer = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { stripeCustomerId: true },
+    })
+    if (customer?.stripeCustomerId) {
+      await syncCustomer(customer.stripeCustomerId).catch((error) =>
+        console.error("[billing] sync after checkout:", error)
+      )
+    }
+  }
+  const { user, serviceCount, appointmentCount } = await getBillingData(session.user.id)
 
   if (!user) redirect("/login")
 

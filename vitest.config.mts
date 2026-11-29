@@ -25,6 +25,9 @@ export default defineConfig({
           env: {
             TZ: "UTC",
             AUTH_SECRET: "integration-test-secret",
+            STRIPE_PRO_PRICE_ID: "price_pro_test",
+            STRIPE_BUSINESS_PRICE_ID: "price_business_test",
+            STRIPE_WEBHOOK_SECRET: "whsec_integration_test",
             DATABASE_URL:
               process.env.TEST_DATABASE_URL ??
               "postgresql://agendaflow:agendaflow@localhost:5442/agendaflow_test",
