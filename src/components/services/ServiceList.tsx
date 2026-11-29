@@ -31,6 +31,12 @@ export function ServiceList({ services, userPlan, serviceCount }: ServiceListPro
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null)
   const [togglingId, setTogglingId] = useState<string | null>(null)
   const [list, setList] = useState(services)
+  // After an edit, router.refresh() brings new props: the list follows them.
+  const [shown, setShown] = useState(services)
+  if (services !== shown) {
+    setShown(services)
+    setList(services)
+  }
   const [dragging, setDragging] = useState<string | null>(null)
 
   const atLimit = !canDo(userPlan, "services") || (userPlan === "FREE" && serviceCount >= 3)
