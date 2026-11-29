@@ -71,15 +71,17 @@ src/
 
 ## Planos
 
-| Funcionalidade      | Free | Pro (R$49) | Business (R$99) |
-| ------------------- | ---- | ---------- | --------------- |
-| Serviços            | 3    | Ilimitado  | Ilimitado       |
-| Agendamentos/mês    | 20   | 200        | Ilimitado       |
-| Slug personalizado  | ❌   | ✅         | ✅              |
-| E-mails de lembrete | ❌   | ✅         | ✅              |
-| Analytics           | ❌   | ✅         | ✅              |
-| CRM de clientes     | ❌   | ❌         | ✅              |
-| Suporte prioritário | ❌   | ❌         | ✅              |
+| Funcionalidade                      | Free | Pro (R$49) | Business (R$99) |
+| ----------------------------------- | ---- | ---------- | --------------- |
+| Serviços                            | 3    | Ilimitado  | Ilimitado       |
+| Agendamentos/mês                    | 20   | 200        | Ilimitado       |
+| Link personalizado                  | ❌   | ✅         | ✅              |
+| Lembrete por e-mail na véspera      | ❌   | ✅         | ✅              |
+| Página sem a marca AgendaFlow       | ❌   | ✅         | ✅              |
+| Cliente cancela e remarca pelo link | ✅   | ✅         | ✅              |
+
+Os lembretes saem de um cron diário da Vercel (`/api/cron/reminders`, 12:00 UTC), que exige a variável
+`CRON_SECRET`.
 
 ## Deploy
 

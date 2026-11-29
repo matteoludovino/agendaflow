@@ -35,19 +35,19 @@ const FEATURES = [
     icon: Calendar,
     title: "Página pública de agendamento",
     description:
-      "Seu cliente acessa, escolhe o serviço e agenda sozinho — sem você precisar responder uma mensagem.",
+      "Seu cliente escolhe o serviço e agenda sozinho, e cancela ou remarca pelo link do e-mail, sem precisar te chamar.",
   },
   {
     icon: Clock,
     title: "Controle de disponibilidade",
     description:
-      "Defina seus horários, bloqueie datas e configure intervalos entre atendimentos com total flexibilidade.",
+      "Defina seus horários, com pausa para o almoço se quiser, bloqueie datas e configure uma folga entre atendimentos.",
   },
   {
     icon: Bell,
-    title: "Confirmação por e-mail",
+    title: "Confirmação e lembrete",
     description:
-      "A cada novo agendamento, você e seu cliente recebem um e-mail com o serviço, a data e o horário.",
+      "A cada agendamento, você e seu cliente recebem um e-mail, com o horário pronto para o calendário. No Pro, o cliente recebe um lembrete na véspera.",
   },
   {
     icon: BarChart2,
