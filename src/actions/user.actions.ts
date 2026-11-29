@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { profileSchema } from "@/lib/validations/user.schema"
 import { slugify } from "@/lib/utils"
+import { isReservedSlug } from "@/lib/slugs"
 import { z } from "zod"
 import type { ActionResult } from "@/types"
 
@@ -77,6 +78,8 @@ export async function updateSlugAction(newSlug: string): Promise<ActionResult> {
   const slug = slugify(newSlug)
   if (slug.length < 3) return { success: false, error: "Slug deve ter ao menos 3 caracteres" }
   if (slug.length > 48) return { success: false, error: "Slug muito longo (máx. 48 caracteres)" }
+  if (isReservedSlug(slug))
+    return { success: false, error: "Este endereço é reservado. Escolha outro." }
 
   const taken = await prisma.user.findFirst({
     where: { slug, NOT: { id: session.user.id } },

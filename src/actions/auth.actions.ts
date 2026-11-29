@@ -6,6 +6,7 @@ import { signIn, signOut } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { registerSchema, loginSchema } from "@/lib/validations/auth.schema"
 import { slugify } from "@/lib/utils"
+import { isReservedSlug } from "@/lib/slugs"
 import type { ActionResult } from "@/types"
 
 export async function registerAction(formData: FormData): Promise<ActionResult> {
@@ -31,7 +32,7 @@ export async function registerAction(formData: FormData): Promise<ActionResult> 
   const baseSlug = slugify(name).slice(0, 48) || "usuario"
   let slug = baseSlug
   let i = 1
-  while (await prisma.user.findUnique({ where: { slug } })) {
+  while (isReservedSlug(slug) || (await prisma.user.findUnique({ where: { slug } }))) {
     slug = `${baseSlug}-${i++}`
   }
 
