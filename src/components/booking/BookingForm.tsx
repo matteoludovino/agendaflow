@@ -74,6 +74,7 @@ export function BookingForm({
         clientEmail,
         clientPhone: (fd.get("clientPhone") as string) || undefined,
         clientNotes: (fd.get("clientNotes") as string) || undefined,
+        website: (fd.get("website") as string) || undefined,
         date,
         time,
       })
@@ -89,6 +90,15 @@ export function BookingForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      {/* Hidden from people and screen readers; bots fill every field. */}
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-px w-px opacity-0"
+      />
       <div className="space-y-1.5">
         <label htmlFor="clientName" className="text-sm font-medium">
           Nome completo <span className="text-destructive">*</span>

@@ -208,3 +208,14 @@ model Notification {
 
   @@index([userId, isRead])
 }
+
+/// Fixed-window counters for rate limits (key = what is limited, e.g. "booking:ip:203.0.113.7").
+/// Kept in PostgreSQL so every serverless instance shares them; old windows are purged daily.
+model RateLimit {
+  key         String
+  windowStart DateTime
+  count       Int      @default(0)
+
+  @@id([key, windowStart])
+  @@index([windowStart])
+}

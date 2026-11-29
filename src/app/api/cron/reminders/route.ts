@@ -1,10 +1,14 @@
 import { timingSafeEqual } from "node:crypto"
+import { purgeRateLimits } from "@/lib/rate-limit"
 import { sendDueReminders } from "@/lib/reminders"
 
 export const dynamic = "force-dynamic"
 export const maxDuration = 60
 
-/** Called once a day by Vercel Cron, which sends `Authorization: Bearer <CRON_SECRET>`. */
+/**
+ * The daily job, called by Vercel Cron with `Authorization: Bearer <CRON_SECRET>`: sends the
+ * day-before reminders and drops expired rate-limit windows.
+ */
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET
   if (!secret) return Response.json({ error: "CRON_SECRET is not set" }, { status: 503 })
@@ -15,5 +19,7 @@ export async function GET(request: Request) {
     return Response.json({ error: "Unauthorized" }, { status: 401 })
   }
 
-  return Response.json(await sendDueReminders())
+  const reminders = await sendDueReminders()
+  const purgedRateLimits = await purgeRateLimits()
+  return Response.json({ ...reminders, purgedRateLimits })
 }

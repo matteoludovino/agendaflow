@@ -9,6 +9,13 @@ vi.mock("@/lib/email", () => ({
   sendReminderEmail: vi.fn(async () => true),
 }))
 
+// Each request comes from its own address unless a test says otherwise.
+vi.mock("next/headers", () => ({
+  headers: vi.fn(
+    async () => new Headers({ "x-forwarded-for": `198.51.100.${Math.floor(Math.random() * 250)}` })
+  ),
+}))
+
 beforeEach(async () => {
   const tables = await prisma.$queryRaw<{ tablename: string }[]>`
     SELECT tablename FROM pg_tables

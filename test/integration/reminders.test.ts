@@ -108,7 +108,7 @@ describe("the cron endpoint", () => {
     expect((await call("Bearer wrong")).status).toBe(401)
     const ok = await call("Bearer cron-test-secret")
     expect(ok.status).toBe(200)
-    expect(await ok.json()).toEqual({ sent: 0, failed: 0 })
+    expect(await ok.json()).toEqual({ sent: 0, failed: 0, purgedRateLimits: 0 })
     vi.unstubAllEnvs()
   })
 

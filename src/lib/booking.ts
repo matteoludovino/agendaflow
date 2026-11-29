@@ -12,6 +12,19 @@ export const DATE = /^\d{4}-\d{2}-\d{2}$/
 /** The database refuses two live appointments of one professional that overlap. */
 const OVERLAP_CONSTRAINT = "Appointment_no_overlap"
 
+/**
+ * How often one visitor, one email address and one professional's page can book. Generous for
+ * people, tight for a script filling someone's calendar or sending emails to strangers.
+ */
+export const BOOKING_LIMITS = {
+  perIp: { max: 10, windowSeconds: 3600 },
+  perClientEmail: { max: 3, windowSeconds: 3600 },
+  perProfessional: { max: 60, windowSeconds: 3600 },
+} as const
+
+export const TOO_MANY_ATTEMPTS =
+  "Muitas tentativas seguidas. Espere alguns minutos e tente de novo."
+
 export const SLOT_TAKEN = "Este horário não está mais disponível. Escolha outro."
 export const FULL_THIS_MONTH =
   "Este profissional não está recebendo novos agendamentos neste mês. Entre em contato diretamente."

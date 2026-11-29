@@ -17,6 +17,8 @@ export const bookingSchema = z.object({
     .transform((v) => v || undefined),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Data inválida"),
   time: z.string().regex(/^\d{2}:\d{2}$/, "Horário inválido"),
+  /** A field people never see: only bots fill it in. */
+  website: z.string().optional(),
 })
 
 export type BookingInput = z.infer<typeof bookingSchema>

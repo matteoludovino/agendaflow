@@ -6,7 +6,17 @@ import { formatInZone, zonedDateTime } from "@/lib/time"
 import { countAppointmentsInMonth } from "@/lib/usage"
 import { isWithinLimit } from "@/lib/constants/plans"
 import { sendClientConfirmationEmail, sendProfessionalNotificationEmail } from "@/lib/email"
-import { FULL_THIS_MONTH, SLOT_TAKEN, isOverlap, lockProfessional, slotsFor } from "@/lib/booking"
+import {
+  BOOKING_LIMITS,
+  FULL_THIS_MONTH,
+  SLOT_TAKEN,
+  TOO_MANY_ATTEMPTS,
+  isOverlap,
+  lockProfessional,
+  slotsFor,
+} from "@/lib/booking"
+import { consume } from "@/lib/rate-limit"
+import { clientIp } from "@/lib/request"
 import { calendarFileUrl, manageUrl } from "@/lib/manage-link"
 import type { ActionResult } from "@/types"
 
@@ -35,7 +45,20 @@ export async function createAppointmentAction(
     clientNotes,
     date,
     time,
+    website,
   } = parsed.data
+
+  if (website) return { success: false, error: "Não foi possível agendar." }
+
+  const ip = await clientIp()
+  const attempts = await Promise.all([
+    consume(`booking:ip:${ip}`, BOOKING_LIMITS.perIp),
+    consume(`booking:email:${clientEmail.toLowerCase()}`, BOOKING_LIMITS.perClientEmail),
+    consume(`booking:professional:${professionalId}`, BOOKING_LIMITS.perProfessional),
+  ])
+  if (attempts.some((attempt) => !attempt.allowed)) {
+    return { success: false, error: TOO_MANY_ATTEMPTS }
+  }
 
   const [professional, service] = await Promise.all([
     prisma.user.findUnique({
