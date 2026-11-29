@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma"
 import { StatsCard } from "@/components/dashboard/StatsCard"
 import { PageHeader } from "@/components/shared/index"
 import { StatusBadge } from "@/components/shared/index"
-import { formatCurrency, formatDateTime } from "@/lib/utils"
+import { formatPrice, formatDateTime } from "@/lib/utils"
 import { Calendar, DollarSign, Users, TrendingUp, ExternalLink, ArrowRight } from "lucide-react"
 import { todayIn, zonedDayRange, zonedMonthRange } from "@/lib/time"
 import type { Metadata } from "next"
@@ -43,7 +43,7 @@ async function getDashboardData(userId: string) {
         startAt: { gte: month.start, lt: month.end },
         status: "COMPLETED",
       },
-      _sum: { price: true },
+      _sum: { priceCents: true },
     }),
     prisma.appointment.groupBy({
       by: ["clientEmail"],
@@ -88,7 +88,7 @@ async function getDashboardData(userId: string) {
     timezone,
     slug,
     todayCount,
-    monthRevenue: monthRevenue._sum.price ?? 0,
+    monthRevenueCents: monthRevenue._sum.priceCents ?? 0,
     uniqueClients: uniqueClients.length,
     confirmationRate,
     upcomingAppointments,
@@ -129,7 +129,7 @@ export default async function DashboardPage() {
         />
         <StatsCard
           title="Receita do mês"
-          value={formatCurrency(data.monthRevenue)}
+          value={formatPrice(data.monthRevenueCents)}
           icon={DollarSign}
         />
         <StatsCard

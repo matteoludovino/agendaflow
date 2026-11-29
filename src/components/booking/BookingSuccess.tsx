@@ -1,7 +1,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { CalendarCheck, Mail } from "lucide-react"
-import { formatCurrency, formatDuration, generateInitials } from "@/lib/utils"
+import { formatPrice, formatDuration, generateInitials } from "@/lib/utils"
 import { format, parse } from "date-fns"
 import { ptBR } from "date-fns/locale"
 
@@ -13,7 +13,7 @@ interface BookingSuccessProps {
   professionalSlug: string
   serviceName: string
   serviceDuration: number
-  servicePrice: number
+  servicePriceCents: number
   date: string
   time: string
 }
@@ -35,7 +35,7 @@ export function BookingSuccess({
   professionalSlug,
   serviceName,
   serviceDuration,
-  servicePrice,
+  servicePriceCents,
   date,
   time,
 }: BookingSuccessProps) {
@@ -89,7 +89,7 @@ export function BookingSuccess({
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">Valor</span>
             <span className="font-semibold">
-              {servicePrice === 0 ? "Gratuito" : formatCurrency(servicePrice)}
+              {servicePriceCents === 0 ? "Gratuito" : formatPrice(servicePriceCents)}
             </span>
           </div>
         </div>

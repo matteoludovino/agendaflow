@@ -5,7 +5,7 @@ import type { AppointmentStatus } from "@prisma/client"
 import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { StatusBadge } from "@/components/shared/index"
-import { formatDateTime, formatCurrency, generateInitials } from "@/lib/utils"
+import { formatDateTime, formatPrice, generateInitials } from "@/lib/utils"
 import { cn } from "@/lib/utils"
 import { Calendar } from "lucide-react"
 
@@ -142,7 +142,7 @@ export default async function AppointmentsPage({ searchParams }: PageProps) {
                     <StatusBadge status={apt.status} />
 
                     <p className="text-xs font-medium">
-                      {apt.price === 0 ? "Grátis" : formatCurrency(apt.price)}
+                      {apt.priceCents === 0 ? "Grátis" : formatPrice(apt.priceCents)}
                     </p>
                   </Link>
                 </li>

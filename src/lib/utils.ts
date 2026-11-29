@@ -8,11 +8,12 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export function formatCurrency(value: number, currency = "BRL"): string {
+/** Prices are integer centavos; this is the only place they become reais. */
+export function formatPrice(cents: number, currency = "BRL"): string {
   return new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency,
-  }).format(value)
+  }).format(cents / 100)
 }
 
 /** Instants are shown on the professional's clock: pass their `timezone`, never the server's. */

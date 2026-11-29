@@ -5,7 +5,7 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { StatusBadge } from "@/components/shared/index"
 import { AppointmentActions } from "@/components/appointments/AppointmentActions"
-import { formatDateTime, formatCurrency, formatDuration } from "@/lib/utils"
+import { formatDateTime, formatPrice, formatDuration } from "@/lib/utils"
 import { ArrowLeft, User, Clock, Mail, Phone, StickyNote } from "lucide-react"
 
 export const metadata: Metadata = { title: "Agendamento" }
@@ -107,7 +107,7 @@ export default async function AppointmentDetailPage({ params }: PageProps) {
             <div className="rounded-lg bg-muted/50 p-3 text-center">
               <p className="text-xs text-muted-foreground">Valor</p>
               <p className="font-semibold">
-                {appointment.price === 0 ? "Grátis" : formatCurrency(appointment.price)}
+                {appointment.priceCents === 0 ? "Grátis" : formatPrice(appointment.priceCents)}
               </p>
             </div>
           </div>

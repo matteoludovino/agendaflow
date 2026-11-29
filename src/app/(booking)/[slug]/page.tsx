@@ -80,7 +80,7 @@ export default async function ProfessionalPage({ params }: PageProps) {
                 name={service.name}
                 description={service.description}
                 duration={service.duration}
-                price={service.price}
+                priceCents={service.priceCents}
                 color={service.color}
                 slug={professional.slug}
               />

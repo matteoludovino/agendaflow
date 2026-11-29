@@ -1,13 +1,13 @@
 import Link from "next/link"
 import { Clock, ArrowRight } from "lucide-react"
-import { formatCurrency, formatDuration } from "@/lib/utils"
+import { formatPrice, formatDuration } from "@/lib/utils"
 
 interface ServiceCardProps {
   id: string
   name: string
   description: string | null
   duration: number
-  price: number
+  priceCents: number
   color: string
   slug: string
 }
@@ -17,7 +17,7 @@ export function ServiceCard({
   name,
   description,
   duration,
-  price,
+  priceCents,
   color,
   slug,
 }: ServiceCardProps) {
@@ -45,7 +45,7 @@ export function ServiceCard({
               {formatDuration(duration)}
             </span>
             <span className="text-xs font-semibold text-foreground">
-              {price === 0 ? "Gratuito" : formatCurrency(price)}
+              {priceCents === 0 ? "Gratuito" : formatPrice(priceCents)}
             </span>
           </div>
         </div>

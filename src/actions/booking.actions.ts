@@ -125,7 +125,7 @@ export async function createAppointmentAction(
     }),
     prisma.service.findUnique({
       where: { id: serviceId, userId: professionalId, isActive: true },
-      select: { id: true, name: true, duration: true, price: true },
+      select: { id: true, name: true, duration: true, priceCents: true },
     }),
   ])
 
@@ -163,7 +163,7 @@ export async function createAppointmentAction(
           startAt,
           endAt,
           timezone: timeZone,
-          price: service.price,
+          priceCents: service.priceCents,
           status: "PENDING",
         },
       })
@@ -194,7 +194,7 @@ export async function createAppointmentAction(
     professionalEmail: professional.email ?? "",
     serviceName: service.name,
     serviceDuration: service.duration,
-    servicePrice: service.price,
+    servicePriceCents: service.priceCents,
     startAt,
     timezone: timeZone,
   }

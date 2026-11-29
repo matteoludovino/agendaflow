@@ -154,7 +154,7 @@ export function ServiceFormDialog({
                     min={0}
                     max={99999}
                     step={0.01}
-                    defaultValue={service?.price ?? 0}
+                    defaultValue={service ? service.priceCents / 100 : 0}
                     className="flex h-9 w-full rounded-md border border-input bg-transparent py-1 pl-8 pr-3 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                   />
                 </div>

@@ -40,7 +40,7 @@ export async function createServiceAction(formData: FormData): Promise<ActionRes
     name: formData.get("name"),
     description: formData.get("description"),
     duration: formData.get("duration"),
-    price: formData.get("price"),
+    priceCents: formData.get("price"),
     color: formData.get("color"),
   })
 
@@ -79,7 +79,7 @@ export async function updateServiceAction(
     name: formData.get("name"),
     description: formData.get("description"),
     duration: formData.get("duration"),
-    price: formData.get("price"),
+    priceCents: formData.get("price"),
     color: formData.get("color"),
   })
 

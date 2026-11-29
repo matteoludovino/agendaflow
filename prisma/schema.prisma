@@ -117,7 +117,8 @@ model Service {
   name        String
   description String?
   duration    Int
-  price       Float
+  /// Price in centavos.
+  priceCents  Int     @default(0)
   color       String  @default("#6366f1")
   isActive    Boolean @default(true)
   order       Int     @default(0)
@@ -172,7 +173,8 @@ model Appointment {
   endAt    DateTime
   timezone String
 
-  price           Float
+  /// The service's price when booked, in centavos.
+  priceCents      Int
   paymentStatus   String?
   stripePaymentId String?
 

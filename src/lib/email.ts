@@ -1,4 +1,4 @@
-import { formatDate, formatDateTime, formatCurrency, formatDuration } from "@/lib/utils"
+import { formatDate, formatDateTime, formatPrice, formatDuration } from "@/lib/utils"
 import { timezoneLabel } from "@/lib/time"
 import { APP_CONFIG } from "@/lib/constants/config"
 
@@ -74,7 +74,7 @@ export interface AppointmentEmailParams {
   professionalEmail: string
   serviceName: string
   serviceDuration: number
-  servicePrice: number
+  servicePriceCents: number
   startAt: Date
   /** The professional's timezone: times are shown on their clock. */
   timezone: string
@@ -119,7 +119,7 @@ export async function sendClientConfirmationEmail(params: AppointmentEmailParams
             <tr>
               <td style="padding:6px 0;color:#71717a;font-size:13px;">Valor</td>
               <td style="padding:6px 0;color:#09090b;font-size:14px;font-weight:500;">
-                ${params.servicePrice === 0 ? "Gratuito" : formatCurrency(params.servicePrice)}
+                ${params.servicePriceCents === 0 ? "Gratuito" : formatPrice(params.servicePriceCents)}
               </td>
             </tr>
           </table>

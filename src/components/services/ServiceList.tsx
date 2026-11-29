@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { Plus, Pencil, Trash2, GripVertical, Crown } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
-import { formatCurrency, formatDuration } from "@/lib/utils"
+import { formatPrice, formatDuration } from "@/lib/utils"
 import {
   deleteServiceAction,
   toggleServiceAction,
@@ -212,10 +212,10 @@ export function ServiceList({ services, userPlan, serviceCount }: ServiceListPro
                     </span>
 
                     <span className="hidden text-right text-sm font-medium sm:block">
-                      {service.price === 0 ? (
+                      {service.priceCents === 0 ? (
                         <span className="text-muted-foreground">Grátis</span>
                       ) : (
-                        formatCurrency(service.price)
+                        formatPrice(service.priceCents)
                       )}
                     </span>
 

@@ -12,10 +12,12 @@ export const serviceSchema = z.object({
     .int("Duração deve ser número inteiro")
     .min(15, "Mínimo de 15 minutos")
     .max(480, "Máximo de 8 horas (480 minutos)"),
-  price: z.coerce
+  /** Typed in reais ("120,50" → 120.5), stored in centavos (12050). */
+  priceCents: z.coerce
     .number({ error: "Preço inválido" })
     .min(0, "Preço não pode ser negativo")
-    .max(99999, "Preço muito alto"),
+    .max(99999, "Preço muito alto")
+    .transform((reais) => Math.round(reais * 100)),
   color: z
     .string()
     .regex(/^#[0-9a-fA-F]{6}$/, "Cor inválida")

@@ -32,7 +32,7 @@ async function professional(options: { plan?: Plan; timezone?: string; buffer?: 
           endTime: "12:00",
         })),
       },
-      services: { create: { name: "Consulta", duration: 60, price: 120 } },
+      services: { create: { name: "Consulta", duration: 60, priceCents: 12000 } },
     },
     include: { services: true },
   })
@@ -65,7 +65,7 @@ async function addAppointment(
       startAt,
       endAt: new Date(startAt.getTime() + 3_600_000),
       timezone: "America/Sao_Paulo",
-      price: 120,
+      priceCents: 12000,
       status,
     },
   })
@@ -120,6 +120,7 @@ describe("booking", () => {
     expect(stored.endAt.toISOString()).toBe(`${DAY}T13:00:00.000Z`)
     expect(stored.timezone).toBe("America/Sao_Paulo")
     expect(stored.status).toBe("PENDING")
+    expect(stored.priceCents).toBe(12000)
     expect(await slotsOn(pro)).toEqual(["10:00", "11:00"])
   })
 

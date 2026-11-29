@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import { prisma } from "@/lib/prisma"
 import { ProfessionalHeader } from "@/components/booking/ProfessionalHeader"
 import { BookingCalendar } from "@/components/booking/BookingCalendar"
-import { formatCurrency, formatDuration } from "@/lib/utils"
+import { formatPrice, formatDuration } from "@/lib/utils"
 import { calendarDateFromDb, timezoneLabel, todayIn } from "@/lib/time"
 import { Clock } from "lucide-react"
 
@@ -49,7 +49,7 @@ export default async function ServiceBookingPage({ params }: PageProps) {
     }),
     prisma.service.findFirst({
       where: { id: serviceId, isActive: true },
-      select: { id: true, name: true, duration: true, price: true, color: true, userId: true },
+      select: { id: true, name: true, duration: true, priceCents: true, color: true, userId: true },
     }),
   ])
 
@@ -90,7 +90,7 @@ export default async function ServiceBookingPage({ params }: PageProps) {
                 {formatDuration(service.duration)}
               </span>
               <span className="text-xs font-semibold">
-                {service.price === 0 ? "Gratuito" : formatCurrency(service.price)}
+                {service.priceCents === 0 ? "Gratuito" : formatPrice(service.priceCents)}
               </span>
             </div>
           </div>

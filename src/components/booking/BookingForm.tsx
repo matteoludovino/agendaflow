@@ -14,7 +14,7 @@ interface BookingFormProps {
   serviceId: string
   serviceName: string
   serviceDuration: number
-  servicePrice: number
+  servicePriceCents: number
   date: string
   time: string
 }
@@ -32,7 +32,7 @@ export function BookingForm({
   serviceId,
   serviceName,
   serviceDuration,
-  servicePrice,
+  servicePriceCents,
   date,
   time,
 }: BookingFormProps) {
@@ -49,7 +49,7 @@ export function BookingForm({
         professionalSlug={professionalSlug}
         serviceName={serviceName}
         serviceDuration={serviceDuration}
-        servicePrice={servicePrice}
+        servicePriceCents={servicePriceCents}
         date={date}
         time={time}
       />

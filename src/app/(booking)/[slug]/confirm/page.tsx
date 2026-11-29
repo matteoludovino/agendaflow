@@ -4,7 +4,7 @@ import { prisma } from "@/lib/prisma"
 import { timezoneLabel } from "@/lib/time"
 import { ProfessionalHeader } from "@/components/booking/ProfessionalHeader"
 import { BookingForm } from "@/components/booking/BookingForm"
-import { formatCurrency, formatDuration } from "@/lib/utils"
+import { formatPrice, formatDuration } from "@/lib/utils"
 import { Calendar, Clock, DollarSign } from "lucide-react"
 import { format, parse } from "date-fns"
 import { ptBR } from "date-fns/locale"
@@ -41,7 +41,7 @@ export default async function ConfirmPage({ params, searchParams }: PageProps) {
     }),
     prisma.service.findFirst({
       where: { id: serviceId, isActive: true },
-      select: { id: true, name: true, duration: true, price: true, color: true, userId: true },
+      select: { id: true, name: true, duration: true, priceCents: true, color: true, userId: true },
     }),
   ])
 
@@ -97,7 +97,7 @@ export default async function ConfirmPage({ params, searchParams }: PageProps) {
               <div className="flex items-center gap-3 text-sm">
                 <DollarSign className="h-4 w-4 shrink-0 text-muted-foreground" />
                 <span className="font-semibold">
-                  {service.price === 0 ? "Gratuito" : formatCurrency(service.price)}
+                  {service.priceCents === 0 ? "Gratuito" : formatPrice(service.priceCents)}
                 </span>
               </div>
             </div>
@@ -114,7 +114,7 @@ export default async function ConfirmPage({ params, searchParams }: PageProps) {
             serviceId={service.id}
             serviceName={service.name}
             serviceDuration={service.duration}
-            servicePrice={service.price}
+            servicePriceCents={service.priceCents}
             date={date}
             time={time}
           />
