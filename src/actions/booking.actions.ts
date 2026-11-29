@@ -24,6 +24,9 @@ type Db = PrismaClient | Prisma.TransactionClient
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 
+/** The database refuses two live appointments of one professional that overlap. */
+const OVERLAP_CONSTRAINT = "Appointment_no_overlap"
+
 const SLOT_TAKEN = "Este horário não está mais disponível. Escolha outro."
 
 /** The bookable times of one service on one day, on the professional's clock. */
@@ -91,6 +94,10 @@ export async function getAvailableSlotsAction(params: {
   return slotsFor(prisma, params, new Date())
 }
 
+function isOverlap(error: unknown): boolean {
+  return error instanceof Error && error.message.includes(OVERLAP_CONSTRAINT)
+}
+
 export async function createAppointmentAction(
   data: unknown
 ): Promise<ActionResult<{ appointmentId: string }>> {
@@ -121,8 +128,13 @@ export async function createAppointmentAction(
   const startAt = zonedDateTime(date, time, timeZone)
   const endAt = new Date(startAt.getTime() + service.duration * 60_000)
 
-  const outcome: { appointmentId: string } | { error: string } = await prisma.$transaction(
-    async (tx) => {
+  let outcome: { appointmentId: string } | { error: string }
+  try {
+    outcome = await prisma.$transaction(async (tx) => {
+      // One booking at a time per professional: two clients can't both pass the slot check below.
+      // The exclusion constraint backs it up.
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${professionalId}, 0))`
+
       const slots = await slotsFor(tx, { professionalId, serviceId, date }, new Date())
       if (!slots.includes(time)) return { error: SLOT_TAKEN }
 
@@ -153,8 +165,11 @@ export async function createAppointmentAction(
       })
 
       return { appointmentId: appointment.id }
-    }
-  )
+    })
+  } catch (error) {
+    if (isOverlap(error)) return { success: false, error: SLOT_TAKEN }
+    throw error
+  }
 
   if ("error" in outcome) return { success: false, error: outcome.error }
 
