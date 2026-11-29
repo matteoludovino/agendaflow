@@ -15,47 +15,34 @@ Plataforma de agendamento online para profissionais autônomos.
 
 ## Setup
 
-### 1. Clone e configure variáveis de ambiente
+Requisitos: Node 22 e Docker.
 
 ```bash
-cp .env.example .env.local
+npm ci                          # instala e gera o Prisma Client
+docker compose up -d            # PostgreSQL 17 na porta 5442
+cp .env.example .env            # ajuste DATABASE_URL para o banco local:
+                                # postgresql://agendaflow:agendaflow@localhost:5442/agendaflow
+npx prisma migrate deploy       # cria as tabelas
+npm run dev                     # http://localhost:3000
 ```
 
-Edite `.env.local` com suas credenciais:
-
-- `DATABASE_URL` — string de conexão PostgreSQL (recomendado: [Neon.tech](https://neon.tech))
-- `AUTH_SECRET` — execute `openssl rand -base64 32`
-- `AUTH_GOOGLE_ID` e `AUTH_GOOGLE_SECRET` — [console.cloud.google.com](https://console.cloud.google.com)
-- `STRIPE_SECRET_KEY` e demais chaves Stripe — [dashboard.stripe.com](https://dashboard.stripe.com)
-- `RESEND_API_KEY` — [resend.com](https://resend.com)
-
-### 2. Execute o script de setup
-
-```bash
-chmod +x setup.sh
-./setup.sh
-```
-
-O script instala dependências, adiciona componentes shadcn/ui e executa as migrations.
-
-### 3. Inicie o servidor
-
-```bash
-npm run dev
-```
-
-Acesse [http://localhost:3000](http://localhost:3000).
+Sem as chaves do Stripe, do Resend e do Google o app roda com cadastro por e-mail e senha; checkout,
+e-mails e login com Google ficam indisponíveis. No `.env`, defina também `AUTH_SECRET`
+(`openssl rand -base64 32`).
 
 ## Comandos úteis
 
 ```bash
-npm run dev          # Servidor de desenvolvimento
-npm run build        # Build de produção
-npm run type-check   # Verifica tipos TypeScript
-npm run db:studio    # Abre Prisma Studio (interface do banco)
-npm run db:migrate   # Executa migrations pendentes
-npm run db:generate  # Regenera Prisma Client
+npm run lint          # ESLint, sem avisos permitidos
+npm run type-check    # TypeScript
+npm run format        # Prettier
+npm test              # testes de unidade e de integração (PostgreSQL local, banco agendaflow_test)
+npm run build         # build de produção
+npx prisma migrate dev --name <nome>   # nova migração após mudar o schema
 ```
+
+O CI (GitHub Actions) roda tudo isso a cada push, confere que as migrações batem com o schema e,
+na `main`, aplica as migrações em produção (segredo `PRODUCTION_DIRECT_DATABASE_URL`).
 
 ## Estrutura de pastas
 
