@@ -76,7 +76,9 @@ export function DashboardProfileForm({ user }: DashboardProfileFormProps) {
         </div>
         <div>
           <p className="text-sm font-medium">{user.name ?? "Sem nome"}</p>
-          <p className="text-xs text-muted-foreground">Upload de foto disponível em breve</p>
+          <p className="text-xs text-muted-foreground">
+            A foto vem da sua conta Google, se você entrou com ela.
+          </p>
         </div>
       </div>
 

@@ -3,7 +3,7 @@
 import Image from "next/image"
 import { useTransition } from "react"
 import { useRouter } from "next/navigation"
-import { Loader2, Camera } from "lucide-react"
+import { Loader2 } from "lucide-react"
 import { toast } from "sonner"
 import { updateProfileAction } from "@/actions/user.actions"
 import { generateInitials } from "@/lib/utils"
@@ -55,11 +55,10 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
               initials
             )}
           </div>
-          <div className="absolute -bottom-1 -right-1 flex h-7 w-7 cursor-not-allowed items-center justify-center rounded-full border-2 border-background bg-muted text-muted-foreground">
-            <Camera className="h-3.5 w-3.5" />
-          </div>
         </div>
-        <p className="text-xs text-muted-foreground">Upload de foto disponível em Configurações</p>
+        <p className="text-xs text-muted-foreground">
+          A foto vem da sua conta Google, se você entrou com ela.
+        </p>
       </div>
 
       <div className="space-y-4">

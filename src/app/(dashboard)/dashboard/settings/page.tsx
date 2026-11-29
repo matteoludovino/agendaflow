@@ -26,7 +26,7 @@ export default async function SettingsPage() {
       href: "/dashboard/settings/profile",
       icon: User,
       label: "Perfil",
-      description: "Nome, bio, foto e link de agendamento",
+      description: "Nome, bio e link de agendamento",
       badge: null,
     },
     {
