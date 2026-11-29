@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation"
 import type { Metadata } from "next"
 import { prisma } from "@/lib/prisma"
+import { timezoneLabel } from "@/lib/time"
 import { ProfessionalHeader } from "@/components/booking/ProfessionalHeader"
 import { BookingForm } from "@/components/booking/BookingForm"
 import { formatCurrency, formatDuration } from "@/lib/utils"
@@ -36,7 +37,7 @@ export default async function ConfirmPage({ params, searchParams }: PageProps) {
   const [professional, service] = await Promise.all([
     prisma.user.findUnique({
       where: { slug },
-      select: { id: true, name: true, bio: true, image: true, slug: true },
+      select: { id: true, name: true, bio: true, image: true, slug: true, timezone: true },
     }),
     prisma.service.findFirst({
       where: { id: serviceId, isActive: true },
@@ -89,7 +90,8 @@ export default async function ConfirmPage({ params, searchParams }: PageProps) {
               <div className="flex items-center gap-3 text-sm">
                 <Clock className="h-4 w-4 shrink-0 text-muted-foreground" />
                 <span>
-                  {time} · {formatDuration(service.duration)}
+                  {time} ({timezoneLabel(professional.timezone)}) ·{" "}
+                  {formatDuration(service.duration)}
                 </span>
               </div>
               <div className="flex items-center gap-3 text-sm">

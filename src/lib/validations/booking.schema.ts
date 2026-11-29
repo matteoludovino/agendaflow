@@ -20,7 +20,6 @@ export const bookingSchema = z.object({
     .transform((v) => v || undefined),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Data inválida"),
   time: z.string().regex(/^\d{2}:\d{2}$/, "Horário inválido"),
-  timezone: z.string().default("America/Sao_Paulo"),
 })
 
 export type BookingInput = z.infer<typeof bookingSchema>

@@ -1,6 +1,7 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
-import { format, formatDistanceToNow } from "date-fns"
+import { formatDistanceToNow } from "date-fns"
+import { formatInZone } from "@/lib/time"
 import { ptBR } from "date-fns/locale"
 
 export function cn(...inputs: ClassValue[]) {
@@ -14,16 +15,17 @@ export function formatCurrency(value: number, currency = "BRL"): string {
   }).format(value)
 }
 
-export function formatDate(date: Date | string): string {
-  return format(new Date(date), "dd/MM/yyyy", { locale: ptBR })
+/** Instants are shown on the professional's clock: pass their `timezone`, never the server's. */
+export function formatDate(date: Date | string, timeZone: string): string {
+  return formatInZone(date, "dd/MM/yyyy", timeZone)
 }
 
-export function formatDateTime(date: Date | string): string {
-  return format(new Date(date), "dd/MM/yyyy 'às' HH:mm", { locale: ptBR })
+export function formatDateTime(date: Date | string, timeZone: string): string {
+  return formatInZone(date, "dd/MM/yyyy 'às' HH:mm", timeZone)
 }
 
-export function formatTime(date: Date | string): string {
-  return format(new Date(date), "HH:mm")
+export function formatTime(date: Date | string, timeZone: string): string {
+  return formatInZone(date, "HH:mm", timeZone)
 }
 
 export function formatRelative(date: Date | string): string {

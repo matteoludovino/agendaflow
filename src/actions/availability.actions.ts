@@ -2,6 +2,7 @@
 
 import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
+import { calendarDateDbRange, calendarDateToDb, todayIn } from "@/lib/time"
 import { revalidatePath } from "next/cache"
 import { availabilitySchema, type AvailabilityInput } from "@/lib/validations/availability.schema"
 import type { DayOfWeek } from "@prisma/client"
@@ -64,20 +65,20 @@ export async function addBlockedDateAction(
   const session = await auth()
   if (!session?.user?.id) return { success: false, error: "Não autorizado" }
 
-  const parsed = new Date(date)
-  if (isNaN(parsed.getTime())) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || isNaN(calendarDateToDb(date).getTime())) {
     return { success: false, error: "Data inválida" }
   }
 
-  if (parsed < new Date(new Date().setHours(0, 0, 0, 0))) {
+  const { timezone } = await prisma.user.findUniqueOrThrow({
+    where: { id: session.user.id },
+    select: { timezone: true },
+  })
+  if (date < todayIn(timezone)) {
     return { success: false, error: "Não é possível bloquear datas passadas" }
   }
 
   const exists = await prisma.blockedDate.findFirst({
-    where: {
-      userId: session.user.id,
-      date: { gte: new Date(date + "T00:00:00"), lte: new Date(date + "T23:59:59") },
-    },
+    where: { userId: session.user.id, date: calendarDateDbRange(date) },
   })
 
   if (exists) {
@@ -87,7 +88,7 @@ export async function addBlockedDateAction(
   await prisma.blockedDate.create({
     data: {
       userId: session.user.id,
-      date: new Date(date + "T12:00:00"),
+      date: calendarDateToDb(date),
       reason: reason?.trim() || null,
     },
   })

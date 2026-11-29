@@ -1,12 +1,18 @@
 "use server"
 
+import type { Prisma, PrismaClient } from "@prisma/client"
 import { prisma } from "@/lib/prisma"
 import { bookingSchema } from "@/lib/validations/booking.schema"
+import { calculateAvailableSlots } from "@/lib/slots"
 import {
-  calculateAvailableSlots,
-  dateToPrismaDayOfWeek,
-  buildDateTime,
-} from "@/lib/slots"
+  addDaysTo,
+  calendarDateDbRange,
+  formatInZone,
+  todayIn,
+  weekdayOf,
+  zonedDateTime,
+  zonedDayRange,
+} from "@/lib/time"
 import {
   sendClientConfirmationEmail,
   sendProfessionalNotificationEmail,
@@ -14,68 +20,75 @@ import {
 import { BOOKING_CONFIG } from "@/lib/constants/config"
 import type { ActionResult } from "@/types"
 
-export async function getAvailableSlotsAction(params: {
-  professionalId: string
-  serviceId: string
-  date: string
-}): Promise<string[]> {
+type Db = PrismaClient | Prisma.TransactionClient
+
+const DATE = /^\d{4}-\d{2}-\d{2}$/
+
+const SLOT_TAKEN = "Este horário não está mais disponível. Escolha outro."
+
+/** The bookable times of one service on one day, on the professional's clock. */
+async function slotsFor(
+  db: Db,
+  params: { professionalId: string; serviceId: string; date: string },
+  now: Date
+): Promise<string[]> {
   const { professionalId, serviceId, date } = params
+  if (!DATE.test(date)) return []
 
-  const targetDate = new Date(date + "T12:00:00")
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
+  const professional = await db.user.findUnique({
+    where: { id: professionalId },
+    select: { bookingBuffer: true, timezone: true },
+  })
+  if (!professional) return []
+  const timeZone = professional.timezone
 
-  const maxDate = new Date(today)
-  maxDate.setDate(maxDate.getDate() + BOOKING_CONFIG.maxAdvanceDays)
+  const today = todayIn(timeZone, now)
+  if (date < today || date > addDaysTo(today, BOOKING_CONFIG.maxAdvanceDays)) return []
 
-  if (targetDate < today || targetDate > maxDate) return []
-
-  const dayOfWeek = dateToPrismaDayOfWeek(targetDate)
-
-  const [user, service, availability, blocked, appointments] = await Promise.all([
-    prisma.user.findUnique({
-      where: { id: professionalId },
-      select: { bookingBuffer: true },
-    }),
-    prisma.service.findUnique({
+  const day = zonedDayRange(date, timeZone)
+  const [service, availability, blocked, appointments] = await Promise.all([
+    db.service.findUnique({
       where: { id: serviceId, userId: professionalId, isActive: true },
       select: { duration: true },
     }),
-    prisma.availability.findUnique({
-      where: { userId_dayOfWeek: { userId: professionalId, dayOfWeek } },
+    db.availability.findUnique({
+      where: { userId_dayOfWeek: { userId: professionalId, dayOfWeek: weekdayOf(date) } },
     }),
-    prisma.blockedDate.findFirst({
-      where: {
-        userId: professionalId,
-        date: {
-          gte: new Date(date + "T00:00:00"),
-          lte: new Date(date + "T23:59:59"),
-        },
-      },
+    db.blockedDate.findFirst({
+      where: { userId: professionalId, date: calendarDateDbRange(date) },
     }),
-    prisma.appointment.findMany({
+    db.appointment.findMany({
       where: {
         professionalId,
-        startAt: {
-          gte: new Date(date + "T00:00:00"),
-          lte: new Date(date + "T23:59:59"),
-        },
+        // Anything that could overlap the day, including what starts the evening before.
+        startAt: { lt: day.end },
+        endAt: { gt: new Date(day.start.getTime() - professional.bookingBuffer * 60_000) },
         status: { in: ["PENDING", "CONFIRMED"] },
       },
       select: { startAt: true, endAt: true },
     }),
   ])
 
-  if (!service || !availability || !availability.isActive || blocked) return []
+  if (!service || !availability?.isActive || blocked) return []
 
   return calculateAvailableSlots({
+    date,
+    timeZone,
     availabilityStart: availability.startTime,
     availabilityEnd: availability.endTime,
     serviceDuration: service.duration,
-    bufferMinutes: user?.bookingBuffer ?? 0,
+    bufferMinutes: professional.bookingBuffer,
     existingAppointments: appointments,
-    date: targetDate,
+    now,
   })
+}
+
+export async function getAvailableSlotsAction(params: {
+  professionalId: string
+  serviceId: string
+  date: string
+}): Promise<string[]> {
+  return slotsFor(prisma, params, new Date())
 }
 
 export async function createAppointmentAction(
@@ -86,22 +99,13 @@ export async function createAppointmentAction(
     return { success: false, error: parsed.error.errors[0].message }
   }
 
-  const {
-    professionalId,
-    serviceId,
-    clientName,
-    clientEmail,
-    clientPhone,
-    clientNotes,
-    date,
-    time,
-    timezone,
-  } = parsed.data
+  const { professionalId, serviceId, clientName, clientEmail, clientPhone, clientNotes, date, time } =
+    parsed.data
 
   const [professional, service] = await Promise.all([
     prisma.user.findUnique({
       where: { id: professionalId },
-      select: { id: true, name: true, email: true, bookingBuffer: true, timezone: true },
+      select: { id: true, name: true, email: true, timezone: true },
     }),
     prisma.service.findUnique({
       where: { id: serviceId, userId: professionalId, isActive: true },
@@ -113,52 +117,46 @@ export async function createAppointmentAction(
     return { success: false, error: "Profissional ou serviço não encontrado" }
   }
 
-  const startAt = buildDateTime(date, time)
-  const endAt = new Date(startAt)
-  endAt.setMinutes(endAt.getMinutes() + service.duration)
+  const timeZone = professional.timezone
+  const startAt = zonedDateTime(date, time, timeZone)
+  const endAt = new Date(startAt.getTime() + service.duration * 60_000)
 
-  if (startAt <= new Date()) {
-    return { success: false, error: "Este horário não está mais disponível" }
-  }
+  const outcome: { appointmentId: string } | { error: string } = await prisma.$transaction(
+    async (tx) => {
+      const slots = await slotsFor(tx, { professionalId, serviceId, date }, new Date())
+      if (!slots.includes(time)) return { error: SLOT_TAKEN }
 
-  const availableSlots = await getAvailableSlotsAction({
-    professionalId,
-    serviceId,
-    date,
-  })
+      const appointment = await tx.appointment.create({
+        data: {
+          professionalId,
+          serviceId,
+          clientName,
+          clientEmail,
+          clientPhone,
+          clientNotes,
+          startAt,
+          endAt,
+          timezone: timeZone,
+          price: service.price,
+          status: "PENDING",
+        },
+      })
 
-  if (!availableSlots.includes(time)) {
-    return {
-      success: false,
-      error: "Este horário não está mais disponível. Escolha outro.",
+      await tx.notification.create({
+        data: {
+          userId: professionalId,
+          type: "APPOINTMENT_CREATED",
+          title: "Novo agendamento",
+          message: `${clientName} agendou ${service.name} para ${formatInZone(startAt, "dd/MM 'às' HH:mm", timeZone)}.`,
+          metadata: { appointmentId: appointment.id },
+        },
+      })
+
+      return { appointmentId: appointment.id }
     }
-  }
+  )
 
-  const appointment = await prisma.appointment.create({
-    data: {
-      professionalId,
-      serviceId,
-      clientName,
-      clientEmail,
-      clientPhone,
-      clientNotes,
-      startAt,
-      endAt,
-      timezone,
-      price: service.price,
-      status: "PENDING",
-    },
-  })
-
-  await prisma.notification.create({
-    data: {
-      userId: professionalId,
-      type: "APPOINTMENT_CREATED",
-      title: "Novo agendamento",
-      message: `${clientName} agendou ${service.name} para ${startAt.toLocaleDateString("pt-BR")}.`,
-      metadata: { appointmentId: appointment.id },
-    },
-  })
+  if ("error" in outcome) return { success: false, error: outcome.error }
 
   const emailParams = {
     clientName,
@@ -169,7 +167,7 @@ export async function createAppointmentAction(
     serviceDuration: service.duration,
     servicePrice: service.price,
     startAt,
-    timezone,
+    timezone: timeZone,
   }
 
   await Promise.allSettled([
@@ -177,5 +175,5 @@ export async function createAppointmentAction(
     sendProfessionalNotificationEmail(emailParams),
   ])
 
-  return { success: true, data: { appointmentId: appointment.id } }
+  return { success: true, data: outcome }
 }

@@ -37,7 +37,7 @@ export default async function AppointmentDetailPage({ params }: PageProps) {
 
   const appointment = await prisma.appointment.findUnique({
     where: { id, professionalId: session.user.id },
-    include: { service: true },
+    include: { service: true, professional: { select: { timezone: true } } },
   })
 
   if (!appointment) notFound()
@@ -54,7 +54,7 @@ export default async function AppointmentDetailPage({ params }: PageProps) {
         </Link>
         <div className="flex-1">
           <h1 className="text-xl font-semibold">Agendamento</h1>
-          <p className="text-sm text-muted-foreground">{formatDateTime(appointment.startAt)}</p>
+          <p className="text-sm text-muted-foreground">{formatDateTime(appointment.startAt, appointment.professional.timezone)}</p>
         </div>
         <StatusBadge status={appointment.status} />
       </div>
@@ -99,8 +99,8 @@ export default async function AppointmentDetailPage({ params }: PageProps) {
           </div>
 
           <div className="space-y-1.5 border-t border-border pt-4">
-            <InfoRow icon={Clock} label="Início" value={formatDateTime(appointment.startAt)} />
-            <InfoRow icon={Clock} label="Término" value={formatDateTime(appointment.endAt)} />
+            <InfoRow icon={Clock} label="Início" value={formatDateTime(appointment.startAt, appointment.professional.timezone)} />
+            <InfoRow icon={Clock} label="Término" value={formatDateTime(appointment.endAt, appointment.professional.timezone)} />
           </div>
         </div>
       </div>

@@ -39,7 +39,7 @@ export default async function AppointmentsPage({ searchParams }: PageProps) {
       : {}),
   }
 
-  const [appointments, total] = await Promise.all([
+  const [appointments, total, professional] = await Promise.all([
     prisma.appointment.findMany({
       where,
       include: { service: { select: { name: true, color: true } } },
@@ -48,6 +48,10 @@ export default async function AppointmentsPage({ searchParams }: PageProps) {
       skip,
     }),
     prisma.appointment.count({ where }),
+    prisma.user.findUniqueOrThrow({
+      where: { id: session.user.id },
+      select: { timezone: true },
+    }),
   ])
 
   const totalPages = Math.ceil(total / take)
@@ -128,7 +132,7 @@ export default async function AppointmentsPage({ searchParams }: PageProps) {
                     </p>
 
                     <p className="text-sm text-muted-foreground">
-                      {formatDateTime(apt.startAt)}
+                      {formatDateTime(apt.startAt, professional.timezone)}
                     </p>
 
                     <StatusBadge status={apt.status} />

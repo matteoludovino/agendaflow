@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma"
 import { DashboardScheduleEditor } from "@/components/availability/DashboardScheduleEditor"
 import { BlockedDatesManager } from "@/components/availability/BlockedDatesManager"
 import { PageHeader } from "@/components/shared/index"
+import { DEFAULT_TIMEZONE, todayIn } from "@/lib/time"
 
 export const metadata: Metadata = { title: "Disponibilidade" }
 
@@ -12,7 +13,7 @@ export default async function AvailabilityPage() {
   const session = await auth()
   if (!session?.user?.id) redirect("/login")
 
-  const [availability, blockedDates] = await Promise.all([
+  const [availability, blockedDates, user] = await Promise.all([
     prisma.availability.findMany({
       where: { userId: session.user.id },
       orderBy: { dayOfWeek: "asc" },
@@ -23,7 +24,7 @@ export default async function AvailabilityPage() {
     }),
     prisma.user.findUnique({
       where: { id: session.user.id },
-      select: { bookingBuffer: true },
+      select: { bookingBuffer: true, timezone: true },
     }),
   ])
 
@@ -55,7 +56,10 @@ export default async function AvailabilityPage() {
           </p>
         </div>
 
-        <BlockedDatesManager blockedDates={blockedDates} />
+        <BlockedDatesManager
+          blockedDates={blockedDates}
+          today={todayIn(user?.timezone ?? DEFAULT_TIMEZONE)}
+        />
       </section>
     </div>
   )

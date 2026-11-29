@@ -1,4 +1,5 @@
 import { formatDate, formatDateTime, formatCurrency, formatDuration } from "@/lib/utils"
+import { timezoneLabel } from "@/lib/time"
 import { APP_CONFIG } from "@/lib/constants/config"
 
 interface EmailData {
@@ -75,6 +76,7 @@ export interface AppointmentEmailParams {
   serviceDuration: number
   servicePrice: number
   startAt: Date
+  /** The professional's timezone: times are shown on their clock. */
   timezone: string
 }
 
@@ -107,7 +109,7 @@ export async function sendClientConfirmationEmail(
             <tr>
               <td style="padding:6px 0;color:#71717a;font-size:13px;">Data e hora</td>
               <td style="padding:6px 0;color:#09090b;font-size:14px;font-weight:500;">
-                ${formatDateTime(params.startAt)}
+                ${formatDateTime(params.startAt, params.timezone)} (${timezoneLabel(params.timezone)})
               </td>
             </tr>
             <tr>
@@ -175,7 +177,7 @@ export async function sendProfessionalNotificationEmail(
             <tr>
               <td style="padding:6px 0;color:#71717a;font-size:13px;">Data e hora</td>
               <td style="padding:6px 0;color:#09090b;font-size:14px;font-weight:500;">
-                ${formatDateTime(params.startAt)}
+                ${formatDateTime(params.startAt, params.timezone)}
               </td>
             </tr>
             <tr>
@@ -197,7 +199,7 @@ export async function sendProfessionalNotificationEmail(
 
   await sendEmail({
     to: params.professionalEmail,
-    subject: `Novo agendamento: ${params.clientName} — ${formatDate(params.startAt)}`,
+    subject: `Novo agendamento: ${params.clientName} — ${formatDate(params.startAt, params.timezone)}`,
     html: baseTemplate(content),
   })
 }

@@ -6,10 +6,9 @@ import { prisma } from "@/lib/prisma"
 import { ManageSubscriptionButton } from "@/components/billing/ManageSubscriptionButton"
 import { PageHeader } from "@/components/shared/index"
 import { Crown, Check, AlertCircle, Zap, ArrowRight } from "lucide-react"
-import { cn } from "@/lib/utils"
+import { cn, formatDate } from "@/lib/utils"
 import { PLANS } from "@/lib/constants/plans"
-import { startOfMonth, endOfMonth, format } from "date-fns"
-import { ptBR } from "date-fns/locale"
+import { zonedMonthRange } from "@/lib/time"
 
 export const metadata: Metadata = { title: "Faturamento" }
 
@@ -19,20 +18,27 @@ interface PageProps {
 
 async function getBillingData(userId: string) {
   const now = new Date()
-  const [user, serviceCount, appointmentCount] = await Promise.all([
+  const [user, serviceCount] = await Promise.all([
     prisma.user.findUnique({
       where: { id: userId },
-      select: { plan: true, planExpiresAt: true, stripeSubId: true, stripeCustomerId: true },
-    }),
-    prisma.service.count({ where: { userId } }),
-    prisma.appointment.count({
-      where: {
-        professionalId: userId,
-        startAt: { gte: startOfMonth(now), lte: endOfMonth(now) },
-        status: { notIn: ["CANCELLED"] },
+      select: {
+        plan: true,
+        planExpiresAt: true,
+        stripeSubId: true,
+        stripeCustomerId: true,
+        timezone: true,
       },
     }),
+    prisma.service.count({ where: { userId } }),
   ])
+  const month = zonedMonthRange(now, user?.timezone ?? "America/Sao_Paulo")
+  const appointmentCount = await prisma.appointment.count({
+    where: {
+      professionalId: userId,
+      startAt: { gte: month.start, lt: month.end },
+      status: { notIn: ["CANCELLED"] },
+    },
+  })
 
   return { user, serviceCount, appointmentCount }
 }
@@ -142,7 +148,7 @@ export default async function BillingPage({ searchParams }: PageProps) {
             <p className="mb-4 text-sm text-muted-foreground">
               Renova em{" "}
               <span className="font-medium text-foreground">
-                {format(user.planExpiresAt!, "dd/MM/yyyy", { locale: ptBR })}
+                {formatDate(user.planExpiresAt!, user.timezone)}
               </span>
             </p>
           )}

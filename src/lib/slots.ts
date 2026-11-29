@@ -1,100 +1,55 @@
-import type { Appointment } from "@prisma/client"
-
-const JS_DOW_TO_PRISMA = [
-  "SUNDAY",
-  "MONDAY",
-  "TUESDAY",
-  "WEDNESDAY",
-  "THURSDAY",
-  "FRIDAY",
-  "SATURDAY",
-] as const
-
-export function dateToPrismaDayOfWeek(date: Date) {
-  return JS_DOW_TO_PRISMA[date.getDay()]
-}
-
-export function dateToLocalString(date: Date): string {
-  return date.toISOString().split("T")[0]
-}
-
-export function buildDateTime(dateStr: string, timeStr: string): Date {
-  const [year, month, day] = dateStr.split("-").map(Number)
-  const [hours, minutes] = timeStr.split(":").map(Number)
-  const d = new Date()
-  d.setFullYear(year, month - 1, day)
-  d.setHours(hours, minutes, 0, 0)
-  return d
-}
+import { zonedDateTime } from "@/lib/time"
 
 interface SlotParams {
+  /** The calendar day, "yyyy-MM-dd", in the professional's timezone. */
+  date: string
+  timeZone: string
   availabilityStart: string
   availabilityEnd: string
   serviceDuration: number
   bufferMinutes: number
-  existingAppointments: Pick<Appointment, "startAt" | "endAt">[]
-  date: Date
+  existingAppointments: { startAt: Date; endAt: Date }[]
+  now: Date
 }
 
+const MINUTE = 60_000
+
+/**
+ * The start times ("HH:mm", on the professional's clock) a service can be booked at on one day:
+ * inside the day's availability, in the future, and clear of other appointments plus the buffer
+ * after each one.
+ */
 export function calculateAvailableSlots(params: SlotParams): string[] {
   const {
+    date,
+    timeZone,
     availabilityStart,
     availabilityEnd,
     serviceDuration,
     bufferMinutes,
     existingAppointments,
-    date,
+    now,
   } = params
-
-  const slots: string[] = []
 
   const [startH, startM] = availabilityStart.split(":").map(Number)
   const [endH, endM] = availabilityEnd.split(":").map(Number)
-
-  let cursor = startH * 60 + startM
   const windowEnd = endH * 60 + endM
-  const now = new Date()
+  const slots: string[] = []
 
-  while (cursor + serviceDuration <= windowEnd) {
-    const h = Math.floor(cursor / 60)
-    const m = cursor % 60
+  for (let cursor = startH * 60 + startM; cursor + serviceDuration <= windowEnd; cursor += serviceDuration) {
+    const time = `${String(Math.floor(cursor / 60)).padStart(2, "0")}:${String(cursor % 60).padStart(2, "0")}`
+    const slotStart = zonedDateTime(date, time, timeZone)
+    const slotEnd = new Date(slotStart.getTime() + serviceDuration * MINUTE)
 
-    const slotStart = new Date(date)
-    slotStart.setHours(h, m, 0, 0)
+    if (slotStart <= now) continue
 
-    const slotEnd = new Date(slotStart)
-    slotEnd.setTime(slotEnd.getTime() + serviceDuration * 60_000)
-
-    const isPast = slotStart <= now
-
-    const isBlocked =
-      !isPast &&
-      existingAppointments.some((apt) => {
-        const aptEndWithBuffer = new Date(apt.endAt)
-        aptEndWithBuffer.setTime(aptEndWithBuffer.getTime() + bufferMinutes * 60_000)
-        return slotStart < aptEndWithBuffer && slotEnd > new Date(apt.startAt)
-      })
-
-    if (!isPast && !isBlocked) {
-      slots.push(`${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`)
-    }
-
-    cursor += serviceDuration
+    const taken = existingAppointments.some(
+      (apt) =>
+        slotStart.getTime() < apt.endAt.getTime() + bufferMinutes * MINUTE &&
+        slotEnd > apt.startAt
+    )
+    if (!taken) slots.push(time)
   }
 
   return slots
-}
-
-export function addDays(date: Date, days: number): Date {
-  const d = new Date(date)
-  d.setDate(d.getDate() + days)
-  return d
-}
-
-export function isSameDay(a: Date, b: Date): boolean {
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  )
 }

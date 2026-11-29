@@ -6,21 +6,23 @@ import { Plus, Trash2, CalendarX, Loader2 } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { formatDate } from "@/lib/utils"
+import { calendarDateFromDb } from "@/lib/time"
 import { addBlockedDateAction, removeBlockedDateAction } from "@/actions/availability.actions"
 import type { BlockedDate } from "@prisma/client"
 
 interface BlockedDatesManagerProps {
   blockedDates: BlockedDate[]
+  /** Today on the professional's clock, "yyyy-MM-dd". */
+  today: string
 }
 
-export function BlockedDatesManager({ blockedDates }: BlockedDatesManagerProps) {
+export function BlockedDatesManager({ blockedDates, today }: BlockedDatesManagerProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
   const [selectedDate, setSelectedDate] = useState("")
   const [reason, setReason] = useState("")
   const [confirmId, setConfirmId] = useState<string | null>(null)
 
-  const today = new Date().toISOString().split("T")[0]
 
   function handleAdd() {
     if (!selectedDate) {
@@ -128,7 +130,7 @@ export function BlockedDatesManager({ blockedDates }: BlockedDatesManagerProps) 
           <ul className="divide-y divide-border">
             {sorted.map((blocked) => {
               const isConfirming = confirmId === blocked.id
-              const isPast = new Date(blocked.date) < new Date(today)
+              const isPast = calendarDateFromDb(new Date(blocked.date)) < today
 
               return (
                 <li
@@ -149,7 +151,7 @@ export function BlockedDatesManager({ blockedDates }: BlockedDatesManagerProps) 
                       )} />
                     </div>
                     <div>
-                      <p className="text-sm font-medium">{formatDate(blocked.date)}</p>
+                      <p className="text-sm font-medium">{formatDate(blocked.date, "UTC")}</p>
                       {blocked.reason ? (
                         <p className="text-xs text-muted-foreground">{blocked.reason}</p>
                       ) : (

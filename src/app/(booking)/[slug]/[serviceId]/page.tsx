@@ -4,6 +4,7 @@ import { prisma } from "@/lib/prisma"
 import { ProfessionalHeader } from "@/components/booking/ProfessionalHeader"
 import { BookingCalendar } from "@/components/booking/BookingCalendar"
 import { formatCurrency, formatDuration } from "@/lib/utils"
+import { calendarDateFromDb, timezoneLabel, todayIn } from "@/lib/time"
 import { Clock } from "lucide-react"
 
 interface PageProps {
@@ -39,8 +40,9 @@ export default async function ServiceBookingPage({ params }: PageProps) {
           where: { isActive: true },
           select: { dayOfWeek: true },
         },
+        timezone: true,
         blockedDates: {
-          where: { date: { gte: new Date() } },
+          where: { date: { gte: new Date(Date.now() - 2 * 86_400_000) } },
           select: { date: true },
         },
       },
@@ -54,9 +56,7 @@ export default async function ServiceBookingPage({ params }: PageProps) {
   if (!professional || !service || service.userId !== professional.id) notFound()
 
   const availableDays = professional.availability.map((a) => a.dayOfWeek as string)
-  const blockedDates = professional.blockedDates.map(
-    (b) => b.date.toISOString().split("T")[0]
-  )
+  const blockedDates = professional.blockedDates.map((b) => calendarDateFromDb(b.date))
 
   return (
     <div className="animate-fade-in space-y-6">
@@ -102,6 +102,8 @@ export default async function ServiceBookingPage({ params }: PageProps) {
           slug={professional.slug}
           availableDays={availableDays}
           blockedDates={blockedDates}
+          today={todayIn(professional.timezone)}
+          timezoneNote={timezoneLabel(professional.timezone)}
         />
       </div>
     </div>

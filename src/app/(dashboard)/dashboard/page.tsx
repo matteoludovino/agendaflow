@@ -7,13 +7,19 @@ import { PageHeader } from "@/components/shared/index"
 import { StatusBadge } from "@/components/shared/index"
 import { formatCurrency, formatDateTime } from "@/lib/utils"
 import { Calendar, DollarSign, Users, TrendingUp, Plus, ArrowRight } from "lucide-react"
-import { startOfDay, endOfDay, startOfMonth, endOfMonth } from "date-fns"
+import { todayIn, zonedDayRange, zonedMonthRange } from "@/lib/time"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = { title: "Dashboard" }
 
 async function getDashboardData(userId: string) {
   const now = new Date()
+  const { timezone } = await prisma.user.findUniqueOrThrow({
+    where: { id: userId },
+    select: { timezone: true },
+  })
+  const today = zonedDayRange(todayIn(timezone, now), timezone)
+  const month = zonedMonthRange(now, timezone)
 
   const [
     todayCount,
@@ -27,14 +33,14 @@ async function getDashboardData(userId: string) {
     prisma.appointment.count({
       where: {
         professionalId: userId,
-        startAt: { gte: startOfDay(now), lte: endOfDay(now) },
+        startAt: { gte: today.start, lt: today.end },
         status: { in: ["CONFIRMED", "PENDING"] },
       },
     }),
     prisma.appointment.aggregate({
       where: {
         professionalId: userId,
-        startAt: { gte: startOfMonth(now), lte: endOfMonth(now) },
+        startAt: { gte: month.start, lt: month.end },
         status: "COMPLETED",
       },
       _sum: { price: true },
@@ -46,14 +52,14 @@ async function getDashboardData(userId: string) {
     prisma.appointment.count({
       where: {
         professionalId: userId,
-        startAt: { gte: startOfMonth(now), lte: endOfMonth(now) },
+        startAt: { gte: month.start, lt: month.end },
         status: { in: ["CONFIRMED", "COMPLETED", "NO_SHOW"] },
       },
     }),
     prisma.appointment.count({
       where: {
         professionalId: userId,
-        startAt: { gte: startOfMonth(now), lte: endOfMonth(now) },
+        startAt: { gte: month.start, lt: month.end },
         status: "COMPLETED",
       },
     }),
@@ -79,6 +85,7 @@ async function getDashboardData(userId: string) {
     totalAppointments > 0 ? Math.round((completedThisMonth / totalAppointments) * 100) : 0
 
   return {
+    timezone,
     todayCount,
     monthRevenue: monthRevenue._sum.price ?? 0,
     uniqueClients: uniqueClients.length,
@@ -178,7 +185,7 @@ export default async function DashboardPage() {
                       <p className="truncate text-xs text-muted-foreground">{apt.service.name}</p>
                     </div>
                     <div className="shrink-0 text-right">
-                      <p className="text-xs font-medium">{formatDateTime(apt.startAt)}</p>
+                      <p className="text-xs font-medium">{formatDateTime(apt.startAt, data.timezone)}</p>
                       <StatusBadge status={apt.status} />
                     </div>
                   </Link>

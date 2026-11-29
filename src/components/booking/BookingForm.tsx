@@ -76,7 +76,6 @@ export function BookingForm({
         clientNotes: (fd.get("clientNotes") as string) || undefined,
         date,
         time,
-        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       })
 
       if (!result.success) {

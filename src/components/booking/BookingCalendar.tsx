@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Loader2, Clock } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { getAvailableSlotsAction } from "@/actions/booking.actions"
 import { BOOKING_CONFIG } from "@/lib/constants/config"
+import { addDaysTo, weekdayOf } from "@/lib/time"
 
 const MONTH_NAMES = [
   "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
@@ -14,16 +15,16 @@ const MONTH_NAMES = [
 
 const DOW_LABELS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"]
 
-const JS_DOW_TO_PRISMA = [
-  "SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY",
-]
-
 interface BookingCalendarProps {
   professionalId: string
   serviceId: string
   slug: string
   availableDays: string[]
   blockedDates: string[]
+  /** Today on the professional's clock, "yyyy-MM-dd": days are theirs, not the visitor's. */
+  today: string
+  /** Which clock the times are on ("horário de Brasília"). */
+  timezoneNote: string
 }
 
 export function BookingCalendar({
@@ -32,21 +33,16 @@ export function BookingCalendar({
   slug,
   availableDays,
   blockedDates,
+  today,
+  timezoneNote,
 }: BookingCalendarProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
 
-  const today = new Date()
-  today.setHours(0, 0, 0, 0)
+  const lastDay = addDaysTo(today, BOOKING_CONFIG.maxAdvanceDays)
+  const [todayYear, todayMonth] = today.split("-").map(Number)
 
-  const maxDate = new Date(today)
-  maxDate.setDate(maxDate.getDate() + BOOKING_CONFIG.maxAdvanceDays)
-
-  const [viewDate, setViewDate] = useState(() => {
-    const d = new Date(today)
-    d.setDate(1)
-    return d
-  })
+  const [viewDate, setViewDate] = useState(() => new Date(todayYear, todayMonth - 1, 1))
   const [selectedDate, setSelectedDate] = useState<string | null>(null)
   const [slots, setSlots] = useState<string[]>([])
   const [loadingSlots, setLoadingSlots] = useState(false)
@@ -80,17 +76,10 @@ export function BookingCalendar({
   while (calendarCells.length % 7 !== 0) calendarCells.push(null)
 
   function isDayAvailable(day: number): boolean {
-    const d = new Date(year, month, day)
-    d.setHours(0, 0, 0, 0)
-    if (d < today || d > maxDate) return false
-
-    const dow = JS_DOW_TO_PRISMA[d.getDay()]
-    if (!availableDays.includes(dow)) return false
-
-    const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`
-    if (blockedDates.includes(dateStr)) return false
-
-    return true
+    const dateStr = formatDateStr(day)
+    if (dateStr < today || dateStr > lastDay) return false
+    if (!availableDays.includes(weekdayOf(dateStr))) return false
+    return !blockedDates.includes(dateStr)
   }
 
   function formatDateStr(day: number): string {
@@ -124,9 +113,7 @@ export function BookingCalendar({
     })
   }
 
-  const canGoBack =
-    viewDate.getFullYear() > today.getFullYear() ||
-    viewDate.getMonth() > today.getMonth()
+  const canGoBack = year * 12 + month > todayYear * 12 + (todayMonth - 1)
 
   return (
     <div className="space-y-6">
@@ -170,8 +157,7 @@ export function BookingCalendar({
               const dateStr = formatDateStr(day)
               const available = isDayAvailable(day)
               const isSelected = selectedDate === dateStr
-              const isToday =
-                new Date(year, month, day).toDateString() === today.toDateString()
+              const isToday = dateStr === today
 
               return (
                 <button
@@ -202,7 +188,10 @@ export function BookingCalendar({
 
       {selectedDate && (
         <div className="space-y-3">
-          <h3 className="text-sm font-semibold">Escolha um horário</h3>
+          <h3 className="text-sm font-semibold">
+            Escolha um horário{" "}
+            <span className="font-normal text-muted-foreground">({timezoneNote})</span>
+          </h3>
 
           {loadingSlots ? (
             <div className="flex items-center justify-center py-8">
