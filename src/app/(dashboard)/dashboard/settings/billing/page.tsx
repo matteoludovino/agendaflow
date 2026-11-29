@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/shared/index"
 import { Crown, Check, AlertCircle, Zap, ArrowRight } from "lucide-react"
 import { cn, formatDate } from "@/lib/utils"
 import { PLANS } from "@/lib/constants/plans"
-import { zonedMonthRange } from "@/lib/time"
+import { countAppointmentsInMonth } from "@/lib/usage"
 
 export const metadata: Metadata = { title: "Faturamento" }
 
@@ -31,14 +31,9 @@ async function getBillingData(userId: string) {
     }),
     prisma.service.count({ where: { userId } }),
   ])
-  const month = zonedMonthRange(now, user?.timezone ?? "America/Sao_Paulo")
-  const appointmentCount = await prisma.appointment.count({
-    where: {
-      professionalId: userId,
-      startAt: { gte: month.start, lt: month.end },
-      status: { notIn: ["CANCELLED"] },
-    },
-  })
+  const appointmentCount = user
+    ? await countAppointmentsInMonth(prisma, userId, now, user.timezone)
+    : 0
 
   return { user, serviceCount, appointmentCount }
 }

@@ -13,6 +13,8 @@ import {
   zonedDateTime,
   zonedDayRange,
 } from "@/lib/time"
+import { countAppointmentsInMonth } from "@/lib/usage"
+import { isWithinLimit } from "@/lib/constants/plans"
 import {
   sendClientConfirmationEmail,
   sendProfessionalNotificationEmail,
@@ -28,6 +30,8 @@ const DATE = /^\d{4}-\d{2}-\d{2}$/
 const OVERLAP_CONSTRAINT = "Appointment_no_overlap"
 
 const SLOT_TAKEN = "Este horário não está mais disponível. Escolha outro."
+const FULL_THIS_MONTH =
+  "Este profissional não está recebendo novos agendamentos neste mês. Entre em contato diretamente."
 
 /** The bookable times of one service on one day, on the professional's clock. */
 async function slotsFor(
@@ -112,7 +116,7 @@ export async function createAppointmentAction(
   const [professional, service] = await Promise.all([
     prisma.user.findUnique({
       where: { id: professionalId },
-      select: { id: true, name: true, email: true, timezone: true },
+      select: { id: true, name: true, email: true, timezone: true, plan: true },
     }),
     prisma.service.findUnique({
       where: { id: serviceId, userId: professionalId, isActive: true },
@@ -131,12 +135,17 @@ export async function createAppointmentAction(
   let outcome: { appointmentId: string } | { error: string }
   try {
     outcome = await prisma.$transaction(async (tx) => {
-      // One booking at a time per professional: two clients can't both pass the slot check below.
-      // The exclusion constraint backs it up.
+      // One booking at a time per professional: the slot check and the monthly count below can't
+      // both pass for two clients at once. The exclusion constraint backs the slot check up.
       await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${professionalId}, 0))`
 
       const slots = await slotsFor(tx, { professionalId, serviceId, date }, new Date())
       if (!slots.includes(time)) return { error: SLOT_TAKEN }
+
+      const used = await countAppointmentsInMonth(tx, professionalId, startAt, timeZone)
+      if (!isWithinLimit(professional.plan, "appointmentsPerMonth", used)) {
+        return { error: FULL_THIS_MONTH }
+      }
 
       const appointment = await tx.appointment.create({
         data: {
