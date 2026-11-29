@@ -115,7 +115,6 @@ export default async function ConfirmPage({ params, searchParams }: PageProps) {
             serviceName={service.name}
             serviceDuration={service.duration}
             servicePrice={service.price}
-            serviceColor={service.color}
             date={date}
             time={time}
           />

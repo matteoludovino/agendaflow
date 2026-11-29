@@ -44,7 +44,13 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
         <div className="relative">
           <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-primary text-xl font-bold text-primary-foreground">
             {initialData.image ? (
-              <img src={initialData.image} alt="Avatar" className="h-full w-full object-cover" />
+              <Image
+                src={initialData.image}
+                alt="Avatar"
+                width={80}
+                height={80}
+                className="h-full w-full object-cover"
+              />
             ) : (
               initials
             )}

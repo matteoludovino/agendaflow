@@ -15,7 +15,6 @@ interface BookingFormProps {
   serviceName: string
   serviceDuration: number
   servicePrice: number
-  serviceColor: string
   date: string
   time: string
 }
@@ -34,7 +33,6 @@ export function BookingForm({
   serviceName,
   serviceDuration,
   servicePrice,
-  serviceColor,
   date,
   time,
 }: BookingFormProps) {
@@ -52,7 +50,6 @@ export function BookingForm({
         serviceName={serviceName}
         serviceDuration={serviceDuration}
         servicePrice={servicePrice}
-        serviceColor={serviceColor}
         date={date}
         time={time}
       />

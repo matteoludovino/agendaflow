@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { headers } from "next/headers"
 import type Stripe from "stripe"
+import type { Plan } from "@prisma/client"
 import { stripe } from "@/lib/stripe"
 import { prisma } from "@/lib/prisma"
 import { PLANS } from "@/lib/constants/plans"
@@ -41,12 +42,12 @@ export async function POST(req: Request) {
         const userId = session.metadata?.userId
         const planId = session.metadata?.planId
 
-        if (!userId || !planId) break
+        if (!userId || !planId || !(planId in PLANS)) break
 
         await prisma.user.update({
           where: { id: userId },
           data: {
-            plan: planId as any,
+            plan: planId as Plan,
             stripeSubId: session.subscription as string,
             planExpiresAt: nextMonthDate(),
           },
@@ -75,7 +76,7 @@ export async function POST(req: Request) {
           await prisma.user.update({
             where: { id: userId },
             data: {
-              plan: plan.id as any,
+              plan: plan.id,
               planExpiresAt: new Date(sub.current_period_end * 1000),
             },
           })

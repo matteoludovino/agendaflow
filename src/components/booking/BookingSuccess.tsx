@@ -14,7 +14,6 @@ interface BookingSuccessProps {
   serviceName: string
   serviceDuration: number
   servicePrice: number
-  serviceColor: string
   date: string
   time: string
 }
@@ -37,7 +36,6 @@ export function BookingSuccess({
   serviceName,
   serviceDuration,
   servicePrice,
-  serviceColor,
   date,
   time,
 }: BookingSuccessProps) {
