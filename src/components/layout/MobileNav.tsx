@@ -62,7 +62,13 @@ export function MobileNav({ userPlan, userSlug }: MobileNavProps) {
             <div className="flex h-14 items-center justify-between border-b border-sidebar-border px-4">
               <div className="flex items-center gap-2.5">
                 <div className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-md bg-primary text-primary-foreground">
-                  <Image src="/agendaflow.png" alt="AgendaFlow logo" width={20} height={20} className="object-contain" />
+                  <Image
+                    src="/agendaflow.png"
+                    alt="AgendaFlow logo"
+                    width={20}
+                    height={20}
+                    className="object-contain"
+                  />
                 </div>
                 <span className="text-sm font-semibold text-sidebar-foreground">AgendaFlow</span>
               </div>

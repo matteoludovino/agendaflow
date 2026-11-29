@@ -38,15 +38,7 @@ async function getBillingData(userId: string) {
   return { user, serviceCount, appointmentCount }
 }
 
-function UsageMeter({
-  label,
-  current,
-  limit,
-}: {
-  label: string
-  current: number
-  limit: number
-}) {
+function UsageMeter({ label, current, limit }: { label: string; current: number; limit: number }) {
   const unlimited = limit === -1
   const pct = unlimited ? 0 : Math.min((current / limit) * 100, 100)
   const near = !unlimited && pct >= 80
@@ -55,7 +47,9 @@ function UsageMeter({
     <div className="space-y-1.5">
       <div className="flex items-center justify-between text-sm">
         <span className="text-muted-foreground">{label}</span>
-        <span className={cn("font-medium tabular-nums", near && "text-amber-600 dark:text-amber-400")}>
+        <span
+          className={cn("font-medium tabular-nums", near && "text-amber-600 dark:text-amber-400")}
+        >
           {current}
           {!unlimited && ` / ${limit}`}
           {unlimited && " · ilimitado"}
@@ -95,11 +89,8 @@ export default async function BillingPage({ searchParams }: PageProps) {
   const appointmentLimit = plan.limits.appointmentsPerMonth
 
   return (
-    <div className="space-y-8 animate-fade-in">
-      <PageHeader
-        title="Faturamento"
-        description="Gerencie seu plano e assinatura."
-      />
+    <div className="animate-fade-in space-y-8">
+      <PageHeader title="Faturamento" description="Gerencie seu plano e assinatura." />
 
       {showSuccess && (
         <div className="flex items-center gap-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 dark:border-emerald-800/50 dark:bg-emerald-900/20">
@@ -173,16 +164,8 @@ export default async function BillingPage({ searchParams }: PageProps) {
             Uso este mês
           </p>
           <div className="space-y-5">
-            <UsageMeter
-              label="Serviços cadastrados"
-              current={serviceCount}
-              limit={serviceLimit}
-            />
-            <UsageMeter
-              label="Agendamentos"
-              current={appointmentCount}
-              limit={appointmentLimit}
-            />
+            <UsageMeter label="Serviços cadastrados" current={serviceCount} limit={serviceLimit} />
+            <UsageMeter label="Agendamentos" current={appointmentCount} limit={appointmentLimit} />
           </div>
 
           {user.plan === "FREE" && (serviceCount >= 2 || appointmentCount >= 15) && (

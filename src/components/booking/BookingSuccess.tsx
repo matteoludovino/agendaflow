@@ -45,7 +45,7 @@ export function BookingSuccess({
   const initials = generateInitials(professionalName ?? "P")
 
   return (
-    <div className="flex flex-col items-center py-8 text-center animate-fade-in">
+    <div className="flex animate-fade-in flex-col items-center py-8 text-center">
       <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 dark:bg-emerald-900/30">
         <CalendarCheck className="h-8 w-8 text-emerald-600 dark:text-emerald-400" />
       </div>
@@ -56,11 +56,17 @@ export function BookingSuccess({
         <span className="font-medium text-foreground">{clientEmail}</span>.
       </p>
 
-      <div className="mb-6 w-full rounded-xl border border-border bg-card p-5 text-left space-y-4">
+      <div className="mb-6 w-full space-y-4 rounded-xl border border-border bg-card p-5 text-left">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-sm font-bold text-primary-foreground">
             {professionalImage ? (
-              <Image src={professionalImage} alt={professionalName ?? ""} width={64} height={64} className="h-full w-full object-cover" />
+              <Image
+                src={professionalImage}
+                alt={professionalName ?? ""}
+                width={64}
+                height={64}
+                className="h-full w-full object-cover"
+              />
             ) : (
               initials
             )}
@@ -91,16 +97,17 @@ export function BookingSuccess({
         </div>
       </div>
 
-      <div className="mb-6 flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-left dark:bg-amber-900/20 w-full">
+      <div className="mb-6 flex w-full items-start gap-2 rounded-lg bg-amber-50 p-3 text-left dark:bg-amber-900/20">
         <Mail className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
         <p className="text-xs text-amber-700 dark:text-amber-400">
-          Guarde o e-mail de confirmação. Caso precise cancelar, entre em contato com o profissional.
+          Guarde o e-mail de confirmação. Caso precise cancelar, entre em contato com o
+          profissional.
         </p>
       </div>
 
       <Link
         href={`/${professionalSlug}`}
-        className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
       >
         ← Voltar ao perfil
       </Link>

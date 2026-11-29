@@ -69,7 +69,8 @@ export default async function ProfessionalPage({ params }: PageProps) {
       ) : (
         <div className="space-y-3">
           <p className="text-sm font-medium text-muted-foreground">
-            {professional.services.length} serviço{professional.services.length !== 1 ? "s" : ""} disponíve{professional.services.length !== 1 ? "is" : "l"}
+            {professional.services.length} serviço{professional.services.length !== 1 ? "s" : ""}{" "}
+            disponíve{professional.services.length !== 1 ? "is" : "l"}
           </p>
           <div className="space-y-3">
             {professional.services.map((service) => (

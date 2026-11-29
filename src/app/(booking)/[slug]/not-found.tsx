@@ -9,8 +9,8 @@ export default function ProfessionalNotFound() {
       </div>
       <h1 className="mb-2 text-xl font-bold">Perfil não encontrado</h1>
       <p className="mb-6 max-w-sm text-sm text-muted-foreground">
-        Esse profissional não existe ou desativou sua página de agendamentos.
-        Verifique o link e tente novamente.
+        Esse profissional não existe ou desativou sua página de agendamentos. Verifique o link e
+        tente novamente.
       </p>
       <Link
         href="/"

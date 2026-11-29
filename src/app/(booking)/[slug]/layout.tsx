@@ -19,10 +19,15 @@ async function isBranded(slug: string): Promise<boolean> {
   return !professional || !canDo(professional.plan, "removeAgendaflowBranding")
 }
 
-export async function generateMetadata({ params }: Omit<BookingLayoutProps, "children">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: Omit<BookingLayoutProps, "children">): Promise<Metadata> {
   const { slug } = await params
   return {
-    title: { template: (await isBranded(slug)) ? `%s — ${APP_CONFIG.name}` : "%s", default: "Agendar" },
+    title: {
+      template: (await isBranded(slug)) ? `%s — ${APP_CONFIG.name}` : "%s",
+      default: "Agendar",
+    },
   }
 }
 

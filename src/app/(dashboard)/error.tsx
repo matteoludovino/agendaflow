@@ -24,9 +24,7 @@ export default function DashboardError({ error, reset }: ErrorProps) {
         Ocorreu um erro inesperado. Se o problema persistir, entre em contato com o suporte.
       </p>
       {error.digest && (
-        <p className="mb-4 font-mono text-xs text-muted-foreground/60">
-          Código: {error.digest}
-        </p>
+        <p className="mb-4 font-mono text-xs text-muted-foreground/60">Código: {error.digest}</p>
       )}
       <div className="flex gap-3">
         <button

@@ -80,9 +80,7 @@ export interface AppointmentEmailParams {
   timezone: string
 }
 
-export async function sendClientConfirmationEmail(
-  params: AppointmentEmailParams
-): Promise<void> {
+export async function sendClientConfirmationEmail(params: AppointmentEmailParams): Promise<void> {
   const content = `
     <h2 style="margin:0 0 8px;font-size:20px;color:#09090b;">✅ Agendamento confirmado!</h2>
     <p style="margin:0 0 24px;color:#52525b;font-size:15px;">

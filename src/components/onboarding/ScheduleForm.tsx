@@ -9,13 +9,7 @@ import { saveAvailabilityAction } from "@/actions/availability.actions"
 import type { Availability } from "@prisma/client"
 
 type DayOfWeekEnum =
-  | "MONDAY"
-  | "TUESDAY"
-  | "WEDNESDAY"
-  | "THURSDAY"
-  | "FRIDAY"
-  | "SATURDAY"
-  | "SUNDAY"
+  "MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY" | "SATURDAY" | "SUNDAY"
 
 interface DayConfig {
   dayOfWeek: DayOfWeekEnum
@@ -27,13 +21,62 @@ interface DayConfig {
 }
 
 const DEFAULT_SCHEDULE: DayConfig[] = [
-  { dayOfWeek: "MONDAY",    label: "Segunda-feira", shortLabel: "Seg", isActive: true,  startTime: "09:00", endTime: "18:00" },
-  { dayOfWeek: "TUESDAY",   label: "Terça-feira",   shortLabel: "Ter", isActive: true,  startTime: "09:00", endTime: "18:00" },
-  { dayOfWeek: "WEDNESDAY", label: "Quarta-feira",  shortLabel: "Qua", isActive: true,  startTime: "09:00", endTime: "18:00" },
-  { dayOfWeek: "THURSDAY",  label: "Quinta-feira",  shortLabel: "Qui", isActive: true,  startTime: "09:00", endTime: "18:00" },
-  { dayOfWeek: "FRIDAY",    label: "Sexta-feira",   shortLabel: "Sex", isActive: true,  startTime: "09:00", endTime: "18:00" },
-  { dayOfWeek: "SATURDAY",  label: "Sábado",         shortLabel: "Sáb", isActive: false, startTime: "09:00", endTime: "13:00" },
-  { dayOfWeek: "SUNDAY",    label: "Domingo",        shortLabel: "Dom", isActive: false, startTime: "09:00", endTime: "13:00" },
+  {
+    dayOfWeek: "MONDAY",
+    label: "Segunda-feira",
+    shortLabel: "Seg",
+    isActive: true,
+    startTime: "09:00",
+    endTime: "18:00",
+  },
+  {
+    dayOfWeek: "TUESDAY",
+    label: "Terça-feira",
+    shortLabel: "Ter",
+    isActive: true,
+    startTime: "09:00",
+    endTime: "18:00",
+  },
+  {
+    dayOfWeek: "WEDNESDAY",
+    label: "Quarta-feira",
+    shortLabel: "Qua",
+    isActive: true,
+    startTime: "09:00",
+    endTime: "18:00",
+  },
+  {
+    dayOfWeek: "THURSDAY",
+    label: "Quinta-feira",
+    shortLabel: "Qui",
+    isActive: true,
+    startTime: "09:00",
+    endTime: "18:00",
+  },
+  {
+    dayOfWeek: "FRIDAY",
+    label: "Sexta-feira",
+    shortLabel: "Sex",
+    isActive: true,
+    startTime: "09:00",
+    endTime: "18:00",
+  },
+  {
+    dayOfWeek: "SATURDAY",
+    label: "Sábado",
+    shortLabel: "Sáb",
+    isActive: false,
+    startTime: "09:00",
+    endTime: "13:00",
+  },
+  {
+    dayOfWeek: "SUNDAY",
+    label: "Domingo",
+    shortLabel: "Dom",
+    isActive: false,
+    startTime: "09:00",
+    endTime: "13:00",
+  },
 ]
 
 function mergeWithSaved(saved: Availability[]): DayConfig[] {
@@ -56,23 +99,17 @@ interface ScheduleFormProps {
 export function ScheduleForm({ initialAvailability }: ScheduleFormProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
-  const [schedule, setSchedule] = useState<DayConfig[]>(() =>
-    mergeWithSaved(initialAvailability)
-  )
+  const [schedule, setSchedule] = useState<DayConfig[]>(() => mergeWithSaved(initialAvailability))
 
   function toggleDay(dayOfWeek: DayOfWeekEnum) {
     setSchedule((prev) =>
-      prev.map((d) =>
-        d.dayOfWeek === dayOfWeek ? { ...d, isActive: !d.isActive } : d
-      )
+      prev.map((d) => (d.dayOfWeek === dayOfWeek ? { ...d, isActive: !d.isActive } : d))
     )
   }
 
   function updateTime(dayOfWeek: DayOfWeekEnum, field: "startTime" | "endTime", value: string) {
     setSchedule((prev) =>
-      prev.map((d) =>
-        d.dayOfWeek === dayOfWeek ? { ...d, [field]: value } : d
-      )
+      prev.map((d) => (d.dayOfWeek === dayOfWeek ? { ...d, [field]: value } : d))
     )
   }
 
@@ -83,13 +120,9 @@ export function ScheduleForm({ initialAvailability }: ScheduleFormProps) {
       return
     }
 
-    const invalidDay = schedule.find(
-      (d) => d.isActive && d.startTime >= d.endTime
-    )
+    const invalidDay = schedule.find((d) => d.isActive && d.startTime >= d.endTime)
     if (invalidDay) {
-      toast.error(
-        `${invalidDay.label}: horário de início deve ser antes do término`
-      )
+      toast.error(`${invalidDay.label}: horário de início deve ser antes do término`)
       return
     }
 
@@ -119,10 +152,10 @@ export function ScheduleForm({ initialAvailability }: ScheduleFormProps) {
       <div className="overflow-hidden rounded-xl border border-border">
         <div className="border-b border-border bg-muted/40 px-4 py-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+            <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
               Dia da semana
             </span>
-            <span className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
+            <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
               Horário de atendimento
             </span>
           </div>
@@ -157,10 +190,7 @@ export function ScheduleForm({ initialAvailability }: ScheduleFormProps) {
               </button>
 
               <span
-                className={cn(
-                  "w-32 text-sm font-medium",
-                  !day.isActive && "text-muted-foreground"
-                )}
+                className={cn("w-32 text-sm font-medium", !day.isActive && "text-muted-foreground")}
               >
                 <span className="hidden sm:inline">{day.label}</span>
                 <span className="sm:hidden">{day.shortLabel}</span>

@@ -6,7 +6,11 @@ import { Plus, Pencil, Trash2, GripVertical, Crown } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
 import { formatCurrency, formatDuration } from "@/lib/utils"
-import { deleteServiceAction, toggleServiceAction, reorderServicesAction } from "@/actions/service.actions"
+import {
+  deleteServiceAction,
+  toggleServiceAction,
+  reorderServicesAction,
+} from "@/actions/service.actions"
 import { ServiceFormDialog } from "./ServiceFormDialog"
 import { EmptyState } from "@/components/shared/index"
 import { canDo } from "@/lib/constants/plans"
@@ -29,8 +33,7 @@ export function ServiceList({ services, userPlan, serviceCount }: ServiceListPro
   const [list, setList] = useState(services)
   const [dragging, setDragging] = useState<string | null>(null)
 
-  const atLimit = !canDo(userPlan, "services") ||
-    (userPlan === "FREE" && serviceCount >= 3)
+  const atLimit = !canDo(userPlan, "services") || (userPlan === "FREE" && serviceCount >= 3)
 
   function openCreate() {
     setEditingService(null)
@@ -114,7 +117,8 @@ export function ServiceList({ services, userPlan, serviceCount }: ServiceListPro
               {list.length === 0
                 ? "Nenhum serviço criado ainda"
                 : `${list.length} serviço${list.length > 1 ? "s" : ""}`}
-              {userPlan === "FREE" && ` · ${3 - serviceCount} restante${3 - serviceCount !== 1 ? "s" : ""} no plano Free`}
+              {userPlan === "FREE" &&
+                ` · ${3 - serviceCount} restante${3 - serviceCount !== 1 ? "s" : ""} no plano Free`}
             </p>
           </div>
 
@@ -187,7 +191,12 @@ export function ServiceList({ services, userPlan, serviceCount }: ServiceListPro
                         style={{ backgroundColor: service.color }}
                       />
                       <div className="min-w-0">
-                        <p className={cn("truncate text-sm font-medium", !service.isActive && "text-muted-foreground")}>
+                        <p
+                          className={cn(
+                            "truncate text-sm font-medium",
+                            !service.isActive && "text-muted-foreground"
+                          )}
+                        >
                           {service.name}
                         </p>
                         {service.description && (

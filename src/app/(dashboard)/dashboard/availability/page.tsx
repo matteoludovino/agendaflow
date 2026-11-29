@@ -29,7 +29,7 @@ export default async function AvailabilityPage() {
   ])
 
   return (
-    <div className="space-y-8 animate-fade-in">
+    <div className="animate-fade-in space-y-8">
       <PageHeader
         title="Disponibilidade"
         description="Configure quando você está disponível para receber agendamentos."

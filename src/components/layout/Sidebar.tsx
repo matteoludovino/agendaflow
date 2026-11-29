@@ -50,7 +50,6 @@ export function Sidebar({ userPlan, userSlug }: SidebarProps) {
     return pathname.startsWith(href)
   }
 
-
   return (
     <aside
       className={cn(
@@ -58,10 +57,24 @@ export function Sidebar({ userPlan, userSlug }: SidebarProps) {
         collapsed ? "w-16" : "w-60"
       )}
     >
-      <div className={cn("flex h-14 items-center border-b border-sidebar-border px-4", collapsed && "justify-center px-0")}>
-        <Link href="/dashboard" className={cn("flex items-center gap-2.5", collapsed && "justify-center")}>
+      <div
+        className={cn(
+          "flex h-14 items-center border-b border-sidebar-border px-4",
+          collapsed && "justify-center px-0"
+        )}
+      >
+        <Link
+          href="/dashboard"
+          className={cn("flex items-center gap-2.5", collapsed && "justify-center")}
+        >
           <div className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-md bg-primary text-primary-foreground">
-            <Image src="/agendaflow.png" alt="AgendaFlow logo" width={20} height={20} className="object-contain" />
+            <Image
+              src="/agendaflow.png"
+              alt="AgendaFlow logo"
+              width={20}
+              height={20}
+              className="object-contain"
+            />
           </div>
           {!collapsed && (
             <span className="text-sm font-semibold tracking-tight text-sidebar-foreground">

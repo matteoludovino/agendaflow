@@ -16,9 +16,7 @@ async function verifyOwnership(serviceId: string, userId: string) {
   return service?.userId === userId
 }
 
-export async function createServiceAction(
-  formData: FormData
-): Promise<ActionResult<Service>> {
+export async function createServiceAction(formData: FormData): Promise<ActionResult<Service>> {
   const session = await auth()
   if (!session?.user?.id) return { success: false, error: "Não autorizado" }
 
@@ -147,9 +145,7 @@ export async function toggleServiceAction(id: string): Promise<ActionResult> {
   return { success: true, data: undefined }
 }
 
-export async function reorderServicesAction(
-  orderedIds: string[]
-): Promise<ActionResult> {
+export async function reorderServicesAction(orderedIds: string[]): Promise<ActionResult> {
   const session = await auth()
   if (!session?.user?.id) return { success: false, error: "Não autorizado" }
 

@@ -44,11 +44,7 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
         <div className="relative">
           <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-primary text-xl font-bold text-primary-foreground">
             {initialData.image ? (
-              <img
-                src={initialData.image}
-                alt="Avatar"
-                className="h-full w-full object-cover"
-              />
+              <img src={initialData.image} alt="Avatar" className="h-full w-full object-cover" />
             ) : (
               initials
             )}
@@ -57,9 +53,7 @@ export function ProfileForm({ initialData }: ProfileFormProps) {
             <Camera className="h-3.5 w-3.5" />
           </div>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Upload de foto disponível em Configurações
-        </p>
+        <p className="text-xs text-muted-foreground">Upload de foto disponível em Configurações</p>
       </div>
 
       <div className="space-y-4">

@@ -20,7 +20,8 @@ export async function confirmAppointmentAction(id: string): Promise<ActionResult
 
   const apt = await verifyAppointmentOwnership(id, session.user.id)
   if (!apt) return { success: false, error: "Agendamento não encontrado" }
-  if (apt.status !== "PENDING") return { success: false, error: "Apenas agendamentos pendentes podem ser confirmados" }
+  if (apt.status !== "PENDING")
+    return { success: false, error: "Apenas agendamentos pendentes podem ser confirmados" }
 
   await prisma.appointment.update({
     where: { id },
@@ -33,10 +34,7 @@ export async function confirmAppointmentAction(id: string): Promise<ActionResult
   return { success: true, data: undefined }
 }
 
-export async function cancelAppointmentAction(
-  id: string,
-  note?: string
-): Promise<ActionResult> {
+export async function cancelAppointmentAction(id: string, note?: string): Promise<ActionResult> {
   const session = await auth()
   if (!session?.user?.id) return { success: false, error: "Não autorizado" }
 
@@ -89,7 +87,10 @@ export async function markNoShowAction(id: string): Promise<ActionResult> {
   const apt = await verifyAppointmentOwnership(id, session.user.id)
   if (!apt) return { success: false, error: "Agendamento não encontrado" }
   if (apt.status !== "CONFIRMED") {
-    return { success: false, error: "Apenas agendamentos confirmados podem ser marcados como não compareceu" }
+    return {
+      success: false,
+      error: "Apenas agendamentos confirmados podem ser marcados como não compareceu",
+    }
   }
 
   await prisma.appointment.update({

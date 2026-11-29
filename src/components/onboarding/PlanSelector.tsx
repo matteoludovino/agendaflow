@@ -45,9 +45,7 @@ export function PlanSelector() {
               key={planId}
               className={cn(
                 "relative flex flex-col rounded-xl border p-5 transition-all",
-                plan.featured
-                  ? "border-primary shadow-sm shadow-primary/10"
-                  : "border-border",
+                plan.featured ? "border-primary shadow-sm shadow-primary/10" : "border-border"
               )}
             >
               {plan.featured && (
@@ -62,9 +60,7 @@ export function PlanSelector() {
               <div className="mb-4">
                 <div className="mb-1 flex items-center gap-2">
                   <h3 className="font-semibold">{plan.name}</h3>
-                  {planId !== "FREE" && (
-                    <Crown className="h-3.5 w-3.5 text-amber-500" />
-                  )}
+                  {planId !== "FREE" && <Crown className="h-3.5 w-3.5 text-amber-500" />}
                 </div>
                 <div className="flex items-baseline gap-1">
                   {plan.price === 0 ? (
@@ -121,9 +117,7 @@ export function PlanSelector() {
         >
           Voltar
         </button>
-        <p className="text-xs text-muted-foreground">
-          Você pode fazer upgrade a qualquer momento
-        </p>
+        <p className="text-xs text-muted-foreground">Você pode fazer upgrade a qualquer momento</p>
       </div>
     </div>
   )

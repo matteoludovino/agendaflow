@@ -9,8 +9,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
     try {
       const item = window.localStorage.getItem(key)
       if (item) setStoredValue(JSON.parse(item))
-    } catch {
-    }
+    } catch {}
   }, [key])
 
   function setValue(value: T | ((val: T) => T)) {
@@ -18,8 +17,7 @@ export function useLocalStorage<T>(key: string, initialValue: T) {
       const valueToStore = value instanceof Function ? value(storedValue) : value
       setStoredValue(valueToStore)
       window.localStorage.setItem(key, JSON.stringify(valueToStore))
-    } catch {
-    }
+    } catch {}
   }
 
   return [storedValue, setValue] as const

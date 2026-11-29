@@ -14,7 +14,15 @@ interface PageProps {
   params: Promise<{ id: string }>
 }
 
-function InfoRow({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string | null | undefined }) {
+function InfoRow({
+  icon: Icon,
+  label,
+  value,
+}: {
+  icon: React.ElementType
+  label: string
+  value: string | null | undefined
+}) {
   if (!value) return null
   return (
     <div className="flex items-start gap-3">
@@ -43,7 +51,7 @@ export default async function AppointmentDetailPage({ params }: PageProps) {
   if (!appointment) notFound()
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="animate-fade-in space-y-6">
       <div className="flex items-center gap-3">
         <Link
           href="/dashboard/appointments"
@@ -54,22 +62,28 @@ export default async function AppointmentDetailPage({ params }: PageProps) {
         </Link>
         <div className="flex-1">
           <h1 className="text-xl font-semibold">Agendamento</h1>
-          <p className="text-sm text-muted-foreground">{formatDateTime(appointment.startAt, appointment.professional.timezone)}</p>
+          <p className="text-sm text-muted-foreground">
+            {formatDateTime(appointment.startAt, appointment.professional.timezone)}
+          </p>
         </div>
         <StatusBadge status={appointment.status} />
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-border bg-card p-5 space-y-4">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Cliente</p>
-          <InfoRow icon={User}       label="Nome"      value={appointment.clientName} />
-          <InfoRow icon={Mail}       label="E-mail"    value={appointment.clientEmail} />
-          <InfoRow icon={Phone}      label="Telefone"  value={appointment.clientPhone} />
+        <div className="space-y-4 rounded-xl border border-border bg-card p-5">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Cliente
+          </p>
+          <InfoRow icon={User} label="Nome" value={appointment.clientName} />
+          <InfoRow icon={Mail} label="E-mail" value={appointment.clientEmail} />
+          <InfoRow icon={Phone} label="Telefone" value={appointment.clientPhone} />
           <InfoRow icon={StickyNote} label="Observações" value={appointment.clientNotes} />
         </div>
 
-        <div className="rounded-xl border border-border bg-card p-5 space-y-4">
-          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Serviço</p>
+        <div className="space-y-4 rounded-xl border border-border bg-card p-5">
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+            Serviço
+          </p>
           <div className="flex items-center gap-3">
             <div
               className="h-10 w-10 shrink-0 rounded-lg"
@@ -99,8 +113,16 @@ export default async function AppointmentDetailPage({ params }: PageProps) {
           </div>
 
           <div className="space-y-1.5 border-t border-border pt-4">
-            <InfoRow icon={Clock} label="Início" value={formatDateTime(appointment.startAt, appointment.professional.timezone)} />
-            <InfoRow icon={Clock} label="Término" value={formatDateTime(appointment.endAt, appointment.professional.timezone)} />
+            <InfoRow
+              icon={Clock}
+              label="Início"
+              value={formatDateTime(appointment.startAt, appointment.professional.timezone)}
+            />
+            <InfoRow
+              icon={Clock}
+              label="Término"
+              value={formatDateTime(appointment.endAt, appointment.professional.timezone)}
+            />
           </div>
         </div>
       </div>
@@ -112,10 +134,7 @@ export default async function AppointmentDetailPage({ params }: PageProps) {
         </div>
       )}
 
-      <AppointmentActions
-        appointmentId={appointment.id}
-        status={appointment.status}
-      />
+      <AppointmentActions appointmentId={appointment.id} status={appointment.status} />
     </div>
   )
 }

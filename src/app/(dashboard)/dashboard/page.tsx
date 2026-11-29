@@ -104,7 +104,7 @@ export default async function DashboardPage() {
   const firstName = session.user.name?.split(" ")[0] ?? "por aqui"
 
   return (
-    <div className="space-y-8 animate-fade-in">
+    <div className="animate-fade-in space-y-8">
       <PageHeader
         title={`Olá, ${firstName} 👋`}
         description="Aqui está um resumo da sua agenda hoje."
@@ -187,7 +187,9 @@ export default async function DashboardPage() {
                       <p className="truncate text-xs text-muted-foreground">{apt.service.name}</p>
                     </div>
                     <div className="shrink-0 text-right">
-                      <p className="text-xs font-medium">{formatDateTime(apt.startAt, data.timezone)}</p>
+                      <p className="text-xs font-medium">
+                        {formatDateTime(apt.startAt, data.timezone)}
+                      </p>
                       <StatusBadge status={apt.status} />
                     </div>
                   </Link>

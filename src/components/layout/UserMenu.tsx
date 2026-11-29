@@ -50,7 +50,13 @@ export function UserMenu({ name, email, image, plan }: UserMenuProps) {
       >
         <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-primary text-xs font-semibold text-primary-foreground">
           {image ? (
-            <Image src={image} alt={displayName} width={28} height={28} className="h-full w-full object-cover" />
+            <Image
+              src={image}
+              alt={displayName}
+              width={28}
+              height={28}
+              className="h-full w-full object-cover"
+            />
           ) : (
             initials
           )}
@@ -59,14 +65,18 @@ export function UserMenu({ name, email, image, plan }: UserMenuProps) {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-1 w-56 rounded-md border border-border bg-popover p-1 shadow-lg animate-fade-in">
+        <div className="absolute right-0 top-full z-50 mt-1 w-56 animate-fade-in rounded-md border border-border bg-popover p-1 shadow-lg">
           <div className="px-2 py-1.5">
             <p className="truncate text-sm font-medium">{displayName}</p>
             <p className="truncate text-xs text-muted-foreground">{email}</p>
-            <span className={cn(
-              "mt-1 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-medium",
-              plan === "FREE" ? "bg-muted text-muted-foreground" : "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
-            )}>
+            <span
+              className={cn(
+                "mt-1 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-xs font-medium",
+                plan === "FREE"
+                  ? "bg-muted text-muted-foreground"
+                  : "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400"
+              )}
+            >
               {plan !== "FREE" && <Crown className="h-2.5 w-2.5" />}
               {getPlanLabel(plan)}
             </span>

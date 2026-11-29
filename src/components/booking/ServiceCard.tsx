@@ -31,10 +31,7 @@ export function ServiceCard({
           className="mt-0.5 h-10 w-10 shrink-0 rounded-lg"
           style={{ backgroundColor: `${color}20`, border: `2px solid ${color}40` }}
         >
-          <div
-            className="m-auto mt-2.5 h-5 w-5 rounded-full"
-            style={{ backgroundColor: color }}
-          />
+          <div className="m-auto mt-2.5 h-5 w-5 rounded-full" style={{ backgroundColor: color }} />
         </div>
 
         <div className="min-w-0">

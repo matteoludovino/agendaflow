@@ -14,16 +14,21 @@ export default async function ProfileSettingsPage() {
   const user = await prisma.user.findUnique({
     where: { id: session.user.id },
     select: {
-      name: true, bio: true, phone: true,
-      timezone: true, slug: true, plan: true,
-      bookingBuffer: true, image: true,
+      name: true,
+      bio: true,
+      phone: true,
+      timezone: true,
+      slug: true,
+      plan: true,
+      bookingBuffer: true,
+      image: true,
     },
   })
 
   if (!user) redirect("/login")
 
   return (
-    <div className="space-y-8 animate-fade-in max-w-2xl">
+    <div className="max-w-2xl animate-fade-in space-y-8">
       <PageHeader
         title="Perfil"
         description="Informações que aparecem na sua página pública de agendamento."

@@ -9,8 +9,18 @@ import { BOOKING_CONFIG } from "@/lib/constants/config"
 import { addDaysTo, weekdayOf } from "@/lib/time"
 
 const MONTH_NAMES = [
-  "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
-  "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
+  "Janeiro",
+  "Fevereiro",
+  "Março",
+  "Abril",
+  "Maio",
+  "Junho",
+  "Julho",
+  "Agosto",
+  "Setembro",
+  "Outubro",
+  "Novembro",
+  "Dezembro",
 ]
 
 const DOW_LABELS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"]
@@ -170,9 +180,11 @@ export function BookingCalendar({
                     isSelected
                       ? "bg-primary font-semibold text-primary-foreground"
                       : available
-                      ? "hover:bg-primary/10 hover:text-primary font-medium"
-                      : "cursor-default text-muted-foreground/40",
-                    isToday && !isSelected && "font-bold text-primary underline decoration-dotted underline-offset-2"
+                        ? "font-medium hover:bg-primary/10 hover:text-primary"
+                        : "cursor-default text-muted-foreground/40",
+                    isToday &&
+                      !isSelected &&
+                      "font-bold text-primary underline decoration-dotted underline-offset-2"
                   )}
                 >
                   {day}

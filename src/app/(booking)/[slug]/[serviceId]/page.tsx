@@ -72,7 +72,10 @@ export default async function ServiceBookingPage({ params }: PageProps) {
         <div className="flex items-center gap-3">
           <div
             className="h-10 w-10 shrink-0 rounded-lg"
-            style={{ backgroundColor: `${service.color}25`, border: `2px solid ${service.color}50` }}
+            style={{
+              backgroundColor: `${service.color}25`,
+              border: `2px solid ${service.color}50`,
+            }}
           >
             <div
               className="m-auto mt-2.5 h-5 w-5 rounded-full"

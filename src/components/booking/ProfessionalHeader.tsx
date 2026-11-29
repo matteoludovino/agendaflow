@@ -38,16 +38,20 @@ export function ProfessionalHeader({
       <div className="flex items-center gap-4">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary text-lg font-bold text-primary-foreground">
           {image ? (
-            <Image src={image} alt={displayName} width={80} height={80} className="h-full w-full object-cover" />
+            <Image
+              src={image}
+              alt={displayName}
+              width={80}
+              height={80}
+              className="h-full w-full object-cover"
+            />
           ) : (
             initials
           )}
         </div>
         <div>
           <h1 className="text-xl font-bold tracking-tight">{displayName}</h1>
-          {bio && (
-            <p className="mt-0.5 max-w-md text-sm text-muted-foreground">{bio}</p>
-          )}
+          {bio && <p className="mt-0.5 max-w-md text-sm text-muted-foreground">{bio}</p>}
         </div>
       </div>
     </div>

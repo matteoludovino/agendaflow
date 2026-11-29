@@ -41,20 +41,13 @@ function Calendar({
     onSelect(val ? new Date(val + "T12:00:00") : undefined)
   }
 
-  const selectedDate =
-    selected instanceof Date
-      ? selected.toISOString().split("T")[0]
-      : undefined
+  const selectedDate = selected instanceof Date ? selected.toISOString().split("T")[0] : undefined
 
   const minDate = fromDate ? fromDate.toISOString().split("T")[0] : undefined
   const maxDate = toDate ? toDate.toISOString().split("T")[0] : undefined
 
   return (
-    <div
-      data-slot="calendar"
-      className={cn("p-2", className)}
-      {...props}
-    >
+    <div data-slot="calendar" className={cn("p-2", className)} {...props}>
       <input
         type="date"
         className="h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
@@ -67,10 +60,7 @@ function Calendar({
   )
 }
 
-function CalendarDayButton({
-  className,
-  ...props
-}: React.ComponentProps<"button">) {
+function CalendarDayButton({ className, ...props }: React.ComponentProps<"button">) {
   return (
     <button
       type="button"

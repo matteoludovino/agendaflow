@@ -1,12 +1,12 @@
 export default function NotificationsLoading() {
   return (
-    <div className="space-y-6 animate-pulse">
+    <div className="animate-pulse space-y-6">
       <div className="space-y-1.5">
         <div className="h-6 w-32 rounded-md bg-muted" />
         <div className="h-4 w-24 rounded-md bg-muted" />
       </div>
 
-      <div className="overflow-hidden rounded-xl border border-border divide-y divide-border">
+      <div className="divide-y divide-border overflow-hidden rounded-xl border border-border">
         {Array.from({ length: 5 }).map((_, i) => (
           <div key={i} className="flex items-start gap-4 px-4 py-4">
             <div className="h-9 w-9 rounded-full bg-muted" />

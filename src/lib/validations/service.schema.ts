@@ -1,10 +1,7 @@
 import { z } from "zod"
 
 export const serviceSchema = z.object({
-  name: z
-    .string()
-    .min(1, "Nome obrigatório")
-    .max(80, "Nome muito longo"),
+  name: z.string().min(1, "Nome obrigatório").max(80, "Nome muito longo"),
   description: z
     .string()
     .max(500, "Descrição muito longa")

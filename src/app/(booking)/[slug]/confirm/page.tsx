@@ -62,7 +62,7 @@ export default async function ConfirmPage({ params, searchParams }: PageProps) {
         <div className="space-y-4">
           <h2 className="font-semibold">Resumo</h2>
 
-          <div className="rounded-xl border border-border bg-card p-5 space-y-4">
+          <div className="space-y-4 rounded-xl border border-border bg-card p-5">
             <div className="flex items-center gap-3">
               <div
                 className="h-10 w-10 shrink-0 rounded-lg"

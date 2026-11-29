@@ -10,7 +10,14 @@ interface StatsCardProps {
   className?: string
 }
 
-export function StatsCard({ title, value, description, icon: Icon, trend, className }: StatsCardProps) {
+export function StatsCard({
+  title,
+  value,
+  description,
+  icon: Icon,
+  trend,
+  className,
+}: StatsCardProps) {
   return (
     <div className={cn("rounded-xl border border-border bg-card p-5", className)}>
       <div className="mb-3 flex items-center justify-between">
@@ -21,13 +28,17 @@ export function StatsCard({ title, value, description, icon: Icon, trend, classN
       </div>
       <p className="text-2xl font-bold tracking-tight">{value}</p>
       {trend && (
-        <p className={cn("mt-1 text-xs font-medium", trend.positive ? "text-emerald-600 dark:text-emerald-400" : "text-red-500")}>
-          {trend.positive ? "+" : ""}{trend.value}% vs mês anterior
+        <p
+          className={cn(
+            "mt-1 text-xs font-medium",
+            trend.positive ? "text-emerald-600 dark:text-emerald-400" : "text-red-500"
+          )}
+        >
+          {trend.positive ? "+" : ""}
+          {trend.value}% vs mês anterior
         </p>
       )}
-      {description && !trend && (
-        <p className="mt-1 text-xs text-muted-foreground">{description}</p>
-      )}
+      {description && !trend && <p className="mt-1 text-xs text-muted-foreground">{description}</p>}
     </div>
   )
 }

@@ -11,15 +11,7 @@ import { ptBR } from "date-fns/locale"
 
 export const DEFAULT_TIMEZONE = "America/Sao_Paulo"
 
-const DAYS = [
-  "SUNDAY",
-  "MONDAY",
-  "TUESDAY",
-  "WEDNESDAY",
-  "THURSDAY",
-  "FRIDAY",
-  "SATURDAY",
-] as const
+const DAYS = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"] as const
 
 export type Weekday = (typeof DAYS)[number]
 

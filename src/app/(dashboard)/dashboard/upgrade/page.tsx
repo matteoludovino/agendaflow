@@ -14,14 +14,14 @@ export const metadata: Metadata = { title: "Upgrade de plano — AgendaFlow" }
 const PLAN_ORDER = ["FREE", "PRO", "BUSINESS"] as const
 
 const COMPARISON_ROWS = [
-  { label: "Serviços cadastrados", free: "Até 3",    pro: "Ilimitados", business: "Ilimitados" },
-  { label: "Agendamentos/mês",     free: "20",       pro: "200",        business: "Ilimitados" },
-  { label: "Link personalizado",   free: false,      pro: true,         business: true         },
-  { label: "Sem marca AgendaFlow", free: false,      pro: true,         business: true         },
+  { label: "Serviços cadastrados", free: "Até 3", pro: "Ilimitados", business: "Ilimitados" },
+  { label: "Agendamentos/mês", free: "20", pro: "200", business: "Ilimitados" },
+  { label: "Link personalizado", free: false, pro: true, business: true },
+  { label: "Sem marca AgendaFlow", free: false, pro: true, business: true },
 ]
 
 const HIGHLIGHTS: Record<string, string> = {
-  PRO:      "Ideal para autônomos que levam a sério",
+  PRO: "Ideal para autônomos que levam a sério",
   BUSINESS: "Para agendas cheias, sem limite mensal",
 }
 
@@ -48,8 +48,7 @@ export default async function UpgradePage({
   const showSuccess = params.success === "true"
 
   return (
-    <div className="space-y-10 animate-fade-in">
-
+    <div className="animate-fade-in space-y-10">
       <div className="flex items-start gap-4">
         <Link
           href={fromOnboarding ? "/dashboard" : "/dashboard/settings/billing"}
@@ -71,8 +70,12 @@ export default async function UpgradePage({
             <Star className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div>
-            <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">Assinatura ativada com sucesso!</p>
-            <p className="text-xs text-emerald-700 dark:text-emerald-400">Todos os recursos do seu plano foram desbloqueados.</p>
+            <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+              Assinatura ativada com sucesso!
+            </p>
+            <p className="text-xs text-emerald-700 dark:text-emerald-400">
+              Todos os recursos do seu plano foram desbloqueados.
+            </p>
           </div>
         </div>
       )}
@@ -82,7 +85,9 @@ export default async function UpgradePage({
           <Sparkles className="h-4 w-4 shrink-0 text-primary" />
           <p className="text-sm">
             Sua conta está configurada!{" "}
-            <Link href="/dashboard" className="font-medium text-primary hover:underline">Continue grátis</Link>{" "}
+            <Link href="/dashboard" className="font-medium text-primary hover:underline">
+              Continue grátis
+            </Link>{" "}
             e faça upgrade quando precisar de mais.
           </p>
         </div>
@@ -101,13 +106,16 @@ export default async function UpgradePage({
               key={planId}
               className={cn(
                 "relative flex flex-col rounded-2xl border p-6 transition-all",
-                isFeatured ? "border-primary bg-primary/[0.03] shadow-lg shadow-primary/5 dark:bg-primary/5" : "border-border bg-card",
+                isFeatured
+                  ? "border-primary bg-primary/[0.03] shadow-lg shadow-primary/5 dark:bg-primary/5"
+                  : "border-border bg-card",
                 isCurrent && "ring-2 ring-primary/20"
               )}
             >
               {isFeatured && (
-                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 rounded-full bg-primary px-3 py-0.5 text-xs font-semibold text-primary-foreground">
-                  <Zap className="h-3 w-3" />Mais popular
+                <span className="absolute -top-3.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-primary px-3 py-0.5 text-xs font-semibold text-primary-foreground">
+                  <Zap className="h-3 w-3" />
+                  Mais popular
                 </span>
               )}
               {isCurrent && (
@@ -132,7 +140,9 @@ export default async function UpgradePage({
                     </>
                   )}
                 </div>
-                <p className="mt-1.5 text-sm text-muted-foreground">{highlight ?? plan.description}</p>
+                <p className="mt-1.5 text-sm text-muted-foreground">
+                  {highlight ?? plan.description}
+                </p>
               </div>
 
               <ul className="mb-6 flex-1 space-y-2.5">
@@ -149,7 +159,10 @@ export default async function UpgradePage({
                   Plano atual ✓
                 </div>
               ) : planId === "FREE" ? (
-                <Link href="/dashboard" className="flex h-10 items-center justify-center rounded-xl border border-border text-sm font-medium transition-colors hover:bg-muted">
+                <Link
+                  href="/dashboard"
+                  className="flex h-10 items-center justify-center rounded-xl border border-border text-sm font-medium transition-colors hover:bg-muted"
+                >
                   Continuar no Free
                 </Link>
               ) : currentPlan !== "FREE" ? (
@@ -159,7 +172,9 @@ export default async function UpgradePage({
                   planId={planId as "PRO" | "BUSINESS"}
                   className={cn(
                     "h-10 w-full rounded-xl text-sm font-semibold transition-all",
-                    isFeatured ? "bg-primary text-primary-foreground hover:opacity-90" : "border border-primary text-primary hover:bg-primary/5"
+                    isFeatured
+                      ? "bg-primary text-primary-foreground hover:opacity-90"
+                      : "border border-primary text-primary hover:bg-primary/5"
                   )}
                 >
                   Assinar {plan.name}
@@ -173,11 +188,12 @@ export default async function UpgradePage({
       <div className="flex flex-wrap items-center justify-center gap-6 text-sm text-muted-foreground">
         {[
           { icon: Shield, label: "Pagamento seguro via Stripe" },
-          { icon: Zap,    label: "Ativação imediata" },
-          { icon: Crown,  label: "Cancele quando quiser" },
+          { icon: Zap, label: "Ativação imediata" },
+          { icon: Crown, label: "Cancele quando quiser" },
         ].map(({ icon: Icon, label }) => (
           <span key={label} className="flex items-center gap-2">
-            <Icon className="h-4 w-4 text-primary" />{label}
+            <Icon className="h-4 w-4 text-primary" />
+            {label}
           </span>
         ))}
       </div>
@@ -187,17 +203,28 @@ export default async function UpgradePage({
           <span>Recurso</span>
           {PLAN_ORDER.map((id) => (
             <span key={id} className={cn("text-center", currentPlan === id && "text-primary")}>
-              {PLANS[id].name}{currentPlan === id && " ✓"}
+              {PLANS[id].name}
+              {currentPlan === id && " ✓"}
             </span>
           ))}
         </div>
         {COMPARISON_ROWS.map((row, i) => (
-          <div key={row.label} className={cn("grid grid-cols-4 items-center px-5 py-3 text-sm", i % 2 === 0 ? "bg-background" : "bg-muted/20")}>
+          <div
+            key={row.label}
+            className={cn(
+              "grid grid-cols-4 items-center px-5 py-3 text-sm",
+              i % 2 === 0 ? "bg-background" : "bg-muted/20"
+            )}
+          >
             <span className="text-muted-foreground">{row.label}</span>
             {([row.free, row.pro, row.business] as (string | boolean)[]).map((val, j) => (
               <div key={j} className="flex justify-center">
                 {typeof val === "boolean" ? (
-                  val ? <Check className="h-4 w-4 text-primary" strokeWidth={2.5} /> : <span className="text-muted-foreground/30">—</span>
+                  val ? (
+                    <Check className="h-4 w-4 text-primary" strokeWidth={2.5} />
+                  ) : (
+                    <span className="text-muted-foreground/30">—</span>
+                  )
                 ) : (
                   <span className="font-medium">{val}</span>
                 )}
@@ -207,20 +234,47 @@ export default async function UpgradePage({
         ))}
       </div>
 
-      <div className="rounded-2xl border border-border bg-muted/30 p-6 space-y-4">
+      <div className="space-y-4 rounded-2xl border border-border bg-muted/30 p-6">
         <h3 className="font-semibold">Dúvidas sobre o pagamento</h3>
-        <div className="grid gap-4 sm:grid-cols-2 text-sm text-muted-foreground">
-          <div><p className="font-medium text-foreground mb-1">Como funciona a cobrança?</p><p>Mensalidade recorrente processada pelo Stripe. Cancele a qualquer momento sem multa.</p></div>
-          <div><p className="font-medium text-foreground mb-1">Posso trocar de plano?</p><p>Sim. Acesse &ldquo;Gerenciar assinatura&rdquo; para fazer upgrade, downgrade ou cancelar via portal Stripe.</p></div>
-          <div><p className="font-medium text-foreground mb-1">Quais formas de pagamento?</p><p>Cartão, no checkout do Stripe.</p></div>
-          <div><p className="font-medium text-foreground mb-1">E se eu cancelar?</p><p>Você mantém acesso ao plano até o fim do período pago. Depois volta ao Free automaticamente.</p></div>
+        <div className="grid gap-4 text-sm text-muted-foreground sm:grid-cols-2">
+          <div>
+            <p className="mb-1 font-medium text-foreground">Como funciona a cobrança?</p>
+            <p>
+              Mensalidade recorrente processada pelo Stripe. Cancele a qualquer momento sem multa.
+            </p>
+          </div>
+          <div>
+            <p className="mb-1 font-medium text-foreground">Posso trocar de plano?</p>
+            <p>
+              Sim. Acesse &ldquo;Gerenciar assinatura&rdquo; para fazer upgrade, downgrade ou
+              cancelar via portal Stripe.
+            </p>
+          </div>
+          <div>
+            <p className="mb-1 font-medium text-foreground">Quais formas de pagamento?</p>
+            <p>Cartão, no checkout do Stripe.</p>
+          </div>
+          <div>
+            <p className="mb-1 font-medium text-foreground">E se eu cancelar?</p>
+            <p>
+              Você mantém acesso ao plano até o fim do período pago. Depois volta ao Free
+              automaticamente.
+            </p>
+          </div>
         </div>
       </div>
 
       <p className="text-center text-xs text-muted-foreground">
         Pagamentos processados com segurança pelo{" "}
-        <a href="https://stripe.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">Stripe</a>
-        {" "}· Os dados do cartão ficam com o Stripe, nunca nos nossos servidores
+        <a
+          href="https://stripe.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-foreground"
+        >
+          Stripe
+        </a>{" "}
+        · Os dados do cartão ficam com o Stripe, nunca nos nossos servidores
       </p>
     </div>
   )

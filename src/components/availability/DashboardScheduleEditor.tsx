@@ -17,13 +17,62 @@ interface DayConfig {
 }
 
 const WEEK_TEMPLATE: DayConfig[] = [
-  { dayOfWeek: "MONDAY",    label: "Segunda-feira", shortLabel: "Seg", isActive: true,  startTime: "09:00", endTime: "18:00" },
-  { dayOfWeek: "TUESDAY",   label: "Terça-feira",   shortLabel: "Ter", isActive: true,  startTime: "09:00", endTime: "18:00" },
-  { dayOfWeek: "WEDNESDAY", label: "Quarta-feira",  shortLabel: "Qua", isActive: true,  startTime: "09:00", endTime: "18:00" },
-  { dayOfWeek: "THURSDAY",  label: "Quinta-feira",  shortLabel: "Qui", isActive: true,  startTime: "09:00", endTime: "18:00" },
-  { dayOfWeek: "FRIDAY",    label: "Sexta-feira",   shortLabel: "Sex", isActive: true,  startTime: "09:00", endTime: "18:00" },
-  { dayOfWeek: "SATURDAY",  label: "Sábado",         shortLabel: "Sáb", isActive: false, startTime: "09:00", endTime: "13:00" },
-  { dayOfWeek: "SUNDAY",    label: "Domingo",        shortLabel: "Dom", isActive: false, startTime: "09:00", endTime: "13:00" },
+  {
+    dayOfWeek: "MONDAY",
+    label: "Segunda-feira",
+    shortLabel: "Seg",
+    isActive: true,
+    startTime: "09:00",
+    endTime: "18:00",
+  },
+  {
+    dayOfWeek: "TUESDAY",
+    label: "Terça-feira",
+    shortLabel: "Ter",
+    isActive: true,
+    startTime: "09:00",
+    endTime: "18:00",
+  },
+  {
+    dayOfWeek: "WEDNESDAY",
+    label: "Quarta-feira",
+    shortLabel: "Qua",
+    isActive: true,
+    startTime: "09:00",
+    endTime: "18:00",
+  },
+  {
+    dayOfWeek: "THURSDAY",
+    label: "Quinta-feira",
+    shortLabel: "Qui",
+    isActive: true,
+    startTime: "09:00",
+    endTime: "18:00",
+  },
+  {
+    dayOfWeek: "FRIDAY",
+    label: "Sexta-feira",
+    shortLabel: "Sex",
+    isActive: true,
+    startTime: "09:00",
+    endTime: "18:00",
+  },
+  {
+    dayOfWeek: "SATURDAY",
+    label: "Sábado",
+    shortLabel: "Sáb",
+    isActive: false,
+    startTime: "09:00",
+    endTime: "13:00",
+  },
+  {
+    dayOfWeek: "SUNDAY",
+    label: "Domingo",
+    shortLabel: "Dom",
+    isActive: false,
+    startTime: "09:00",
+    endTime: "13:00",
+  },
 ]
 
 function buildSchedule(saved: Availability[]): DayConfig[] {
@@ -45,9 +94,7 @@ interface DashboardScheduleEditorProps {
 
 export function DashboardScheduleEditor({ initialAvailability }: DashboardScheduleEditorProps) {
   const [isPending, startTransition] = useTransition()
-  const [schedule, setSchedule] = useState<DayConfig[]>(() =>
-    buildSchedule(initialAvailability)
-  )
+  const [schedule, setSchedule] = useState<DayConfig[]>(() => buildSchedule(initialAvailability))
   const [hasChanges, setHasChanges] = useState(false)
 
   function toggleDay(dayOfWeek: string) {
@@ -80,7 +127,8 @@ export function DashboardScheduleEditor({ initialAvailability }: DashboardSchedu
     startTransition(async () => {
       const result = await saveAvailabilityAction({
         days: schedule.map(({ dayOfWeek, isActive, startTime, endTime }) => ({
-          dayOfWeek: dayOfWeek as "MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY" | "SATURDAY" | "SUNDAY",
+          dayOfWeek: dayOfWeek as
+            "MONDAY" | "TUESDAY" | "WEDNESDAY" | "THURSDAY" | "FRIDAY" | "SATURDAY" | "SUNDAY",
           isActive,
           startTime,
           endTime,
@@ -140,10 +188,7 @@ export function DashboardScheduleEditor({ initialAvailability }: DashboardSchedu
               </button>
 
               <span
-                className={cn(
-                  "w-32 text-sm font-medium",
-                  !day.isActive && "text-muted-foreground"
-                )}
+                className={cn("w-32 text-sm font-medium", !day.isActive && "text-muted-foreground")}
               >
                 <span className="hidden sm:inline">{day.label}</span>
                 <span className="sm:hidden">{day.shortLabel}</span>
@@ -194,11 +239,7 @@ export function DashboardScheduleEditor({ initialAvailability }: DashboardSchedu
           disabled={isPending || !hasChanges}
           className="flex items-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {isPending ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
-          ) : (
-            <Save className="h-4 w-4" />
-          )}
+          {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
           Salvar horários
         </button>
       </div>

@@ -1,6 +1,6 @@
 export default function DashboardLoading() {
   return (
-    <div className="space-y-8 animate-pulse">
+    <div className="animate-pulse space-y-8">
       <div className="flex items-center justify-between">
         <div className="space-y-2">
           <div className="h-6 w-40 rounded-md bg-muted" />

@@ -26,7 +26,10 @@ export function AppointmentActions({ appointmentId, status }: AppointmentActions
 
   if (!["PENDING", "CONFIRMED"].includes(status)) return null
 
-  function run(actionName: string, fn: () => Promise<{ success: boolean; error?: string } | undefined>) {
+  function run(
+    actionName: string,
+    fn: () => Promise<{ success: boolean; error?: string } | undefined>
+  ) {
     setActiveAction(actionName)
     startTransition(async () => {
       const result = await fn()
@@ -34,10 +37,10 @@ export function AppointmentActions({ appointmentId, status }: AppointmentActions
         toast.error(result.error)
       } else {
         const messages: Record<string, string> = {
-          confirm:  "Agendamento confirmado",
+          confirm: "Agendamento confirmado",
           complete: "Agendamento concluído",
-          cancel:   "Agendamento cancelado",
-          noshow:   "Marcado como não compareceu",
+          cancel: "Agendamento cancelado",
+          noshow: "Marcado como não compareceu",
         }
         toast.success(messages[actionName])
         router.push("/dashboard/appointments")
@@ -49,17 +52,17 @@ export function AppointmentActions({ appointmentId, status }: AppointmentActions
   function BtnIcon({ action }: { action: string }) {
     if (isPending && activeAction === action) return <Loader2 className="h-4 w-4 animate-spin" />
     const icons: Record<string, React.ElementType> = {
-      confirm:  CalendarCheck,
+      confirm: CalendarCheck,
       complete: CircleCheck,
-      cancel:   X,
-      noshow:   UserX,
+      cancel: X,
+      noshow: UserX,
     }
     const Icon = icons[action]
     return <Icon className="h-4 w-4" />
   }
 
   return (
-    <div className="rounded-xl border border-border bg-card p-5 space-y-4">
+    <div className="space-y-4 rounded-xl border border-border bg-card p-5">
       <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Ações</p>
 
       <div className="flex flex-wrap gap-3">
@@ -124,7 +127,9 @@ export function AppointmentActions({ appointmentId, status }: AppointmentActions
           <div className="flex gap-2">
             <button
               type="button"
-              onClick={() => run("cancel", () => cancelAppointmentAction(appointmentId, cancelNote))}
+              onClick={() =>
+                run("cancel", () => cancelAppointmentAction(appointmentId, cancelNote))
+              }
               disabled={isPending}
               className="flex items-center gap-2 rounded-md bg-destructive px-4 py-2 text-sm font-medium text-destructive-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
             >

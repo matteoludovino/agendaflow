@@ -118,9 +118,7 @@ export function BookingForm({
           autoComplete="email"
           className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
         />
-        <p className="text-xs text-muted-foreground">
-          Confirmação será enviada para este e-mail.
-        </p>
+        <p className="text-xs text-muted-foreground">Confirmação será enviada para este e-mail.</p>
       </div>
 
       <div className="space-y-1.5">
@@ -156,11 +154,7 @@ export function BookingForm({
         disabled={isPending}
         className="flex h-10 w-full items-center justify-center gap-2 rounded-md bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
       >
-        {isPending ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
-        ) : (
-          "Confirmar agendamento"
-        )}
+        {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Confirmar agendamento"}
       </button>
     </form>
   )

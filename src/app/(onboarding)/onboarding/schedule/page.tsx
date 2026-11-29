@@ -18,12 +18,10 @@ export default async function OnboardingSchedulePage() {
   return (
     <div className="space-y-8">
       <div className="space-y-1 text-center">
-        <h1 className="text-2xl font-bold tracking-tight">
-          Quando você está disponível?
-        </h1>
+        <h1 className="text-2xl font-bold tracking-tight">Quando você está disponível?</h1>
         <p className="text-sm text-muted-foreground">
-          Configure os dias e horários em que aceita agendamentos.
-          Você pode ajustar isso a qualquer momento.
+          Configure os dias e horários em que aceita agendamentos. Você pode ajustar isso a qualquer
+          momento.
         </p>
       </div>
 

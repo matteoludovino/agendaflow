@@ -1,6 +1,6 @@
 export default function AppointmentsLoading() {
   return (
-    <div className="space-y-6 animate-pulse">
+    <div className="animate-pulse space-y-6">
       <div className="flex items-center justify-between">
         <div className="space-y-1.5">
           <div className="h-6 w-36 rounded-md bg-muted" />
@@ -19,7 +19,10 @@ export default function AppointmentsLoading() {
           <div className="h-4 w-full rounded bg-muted/60" />
         </div>
         {Array.from({ length: 6 }).map((_, i) => (
-          <div key={i} className="flex items-center gap-4 border-b border-border px-4 py-3.5 last:border-0">
+          <div
+            key={i}
+            className="flex items-center gap-4 border-b border-border px-4 py-3.5 last:border-0"
+          >
             <div className="h-8 w-8 rounded-full bg-muted" />
             <div className="flex-1 space-y-1.5">
               <div className="h-4 w-32 rounded bg-muted" />

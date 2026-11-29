@@ -6,15 +6,9 @@ export const loginSchema = z.object({
 })
 
 export const registerSchema = z.object({
-  name: z
-    .string()
-    .min(2, "Nome deve ter ao menos 2 caracteres")
-    .max(80, "Nome muito longo"),
+  name: z.string().min(2, "Nome deve ter ao menos 2 caracteres").max(80, "Nome muito longo"),
   email: z.email("E-mail inválido"),
-  password: z
-    .string()
-    .min(8, "Senha deve ter ao menos 8 caracteres")
-    .max(100, "Senha muito longa"),
+  password: z.string().min(8, "Senha deve ter ao menos 8 caracteres").max(100, "Senha muito longa"),
 })
 
 export const forgotPasswordSchema = z.object({

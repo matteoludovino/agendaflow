@@ -15,10 +15,7 @@ import {
 } from "@/lib/time"
 import { countAppointmentsInMonth } from "@/lib/usage"
 import { isWithinLimit } from "@/lib/constants/plans"
-import {
-  sendClientConfirmationEmail,
-  sendProfessionalNotificationEmail,
-} from "@/lib/email"
+import { sendClientConfirmationEmail, sendProfessionalNotificationEmail } from "@/lib/email"
 import { BOOKING_CONFIG } from "@/lib/constants/config"
 import type { ActionResult } from "@/types"
 
@@ -110,8 +107,16 @@ export async function createAppointmentAction(
     return { success: false, error: parsed.error.issues[0].message }
   }
 
-  const { professionalId, serviceId, clientName, clientEmail, clientPhone, clientNotes, date, time } =
-    parsed.data
+  const {
+    professionalId,
+    serviceId,
+    clientName,
+    clientEmail,
+    clientPhone,
+    clientNotes,
+    date,
+    time,
+  } = parsed.data
 
   const [professional, service] = await Promise.all([
     prisma.user.findUnique({

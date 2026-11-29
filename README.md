@@ -22,6 +22,7 @@ cp .env.example .env.local
 ```
 
 Edite `.env.local` com suas credenciais:
+
 - `DATABASE_URL` — string de conexão PostgreSQL (recomendado: [Neon.tech](https://neon.tech))
 - `AUTH_SECRET` — execute `openssl rand -base64 32`
 - `AUTH_GOOGLE_ID` e `AUTH_GOOGLE_SECRET` — [console.cloud.google.com](https://console.cloud.google.com)
@@ -83,15 +84,15 @@ src/
 
 ## Planos
 
-| Funcionalidade          | Free | Pro (R$49) | Business (R$99) |
-|------------------------|------|------------|-----------------|
-| Serviços               | 3    | Ilimitado  | Ilimitado       |
-| Agendamentos/mês       | 20   | 200        | Ilimitado       |
-| Slug personalizado     | ❌   | ✅         | ✅              |
-| E-mails de lembrete    | ❌   | ✅         | ✅              |
-| Analytics              | ❌   | ✅         | ✅              |
-| CRM de clientes        | ❌   | ❌         | ✅              |
-| Suporte prioritário    | ❌   | ❌         | ✅              |
+| Funcionalidade      | Free | Pro (R$49) | Business (R$99) |
+| ------------------- | ---- | ---------- | --------------- |
+| Serviços            | 3    | Ilimitado  | Ilimitado       |
+| Agendamentos/mês    | 20   | 200        | Ilimitado       |
+| Slug personalizado  | ❌   | ✅         | ✅              |
+| E-mails de lembrete | ❌   | ✅         | ✅              |
+| Analytics           | ❌   | ✅         | ✅              |
+| CRM de clientes     | ❌   | ❌         | ✅              |
+| Suporte prioritário | ❌   | ❌         | ✅              |
 
 ## Deploy
 

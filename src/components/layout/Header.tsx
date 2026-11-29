@@ -52,12 +52,7 @@ export function Header({ user, unreadNotifications = 0 }: HeaderProps) {
 
         <div className="mx-1 h-5 w-px bg-border" />
 
-        <UserMenu
-          name={user.name}
-          email={user.email}
-          image={user.image}
-          plan={user.plan}
-        />
+        <UserMenu name={user.name} email={user.email} image={user.image} plan={user.plan} />
       </div>
     </header>
   )

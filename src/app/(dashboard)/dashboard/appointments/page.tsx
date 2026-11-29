@@ -12,9 +12,9 @@ import { Calendar } from "lucide-react"
 export const metadata: Metadata = { title: "Agendamentos" }
 
 const STATUS_TABS: { label: string; value: string }[] = [
-  { label: "Todos",      value: "all"       },
-  { label: "Pendentes",  value: "PENDING"   },
-  { label: "Confirmados",value: "CONFIRMED" },
+  { label: "Todos", value: "all" },
+  { label: "Pendentes", value: "PENDING" },
+  { label: "Confirmados", value: "CONFIRMED" },
   { label: "Concluídos", value: "COMPLETED" },
   { label: "Cancelados", value: "CANCELLED" },
 ]
@@ -34,9 +34,7 @@ export default async function AppointmentsPage({ searchParams }: PageProps) {
 
   const where = {
     professionalId: session.user.id,
-    ...(status && status !== "all"
-      ? { status: status as AppointmentStatus }
-      : {}),
+    ...(status && status !== "all" ? { status: status as AppointmentStatus } : {}),
   }
 
   const [appointments, total, professional] = await Promise.all([
@@ -57,25 +55,31 @@ export default async function AppointmentsPage({ searchParams }: PageProps) {
   const totalPages = Math.ceil(total / take)
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="animate-fade-in space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">Agendamentos</h1>
           <p className="text-sm text-muted-foreground">
             {total} agendamento{total !== 1 ? "s" : ""}
-            {status && status !== "all" ? ` · filtrado por ${STATUS_TABS.find(t => t.value === status)?.label?.toLowerCase()}` : ""}
+            {status && status !== "all"
+              ? ` · filtrado por ${STATUS_TABS.find((t) => t.value === status)?.label?.toLowerCase()}`
+              : ""}
           </p>
         </div>
       </div>
 
-      <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-hide">
+      <div className="scrollbar-hide flex gap-1 overflow-x-auto pb-1">
         {STATUS_TABS.map((tab) => (
           <Link
             key={tab.value}
-            href={tab.value === "all" ? "/dashboard/appointments" : `/dashboard/appointments?status=${tab.value}`}
+            href={
+              tab.value === "all"
+                ? "/dashboard/appointments"
+                : `/dashboard/appointments?status=${tab.value}`
+            }
             className={cn(
               "shrink-0 rounded-md px-3 py-1.5 text-sm font-medium transition-colors",
-              (status === tab.value || (!status && tab.value === "all"))
+              status === tab.value || (!status && tab.value === "all")
                 ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:bg-muted hover:text-foreground"
             )}

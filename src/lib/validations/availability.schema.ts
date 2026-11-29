@@ -17,13 +17,10 @@ export const availabilityDaySchema = z
     startTime: z.string().regex(TIME_REGEX, "Horário inválido"),
     endTime: z.string().regex(TIME_REGEX, "Horário inválido"),
   })
-  .refine(
-    (data) => !data.isActive || data.startTime < data.endTime,
-    {
-      message: "Horário de início deve ser antes do término",
-      path: ["endTime"],
-    }
-  )
+  .refine((data) => !data.isActive || data.startTime < data.endTime, {
+    message: "Horário de início deve ser antes do término",
+    path: ["endTime"],
+  })
 
 export const availabilitySchema = z.object({
   days: z

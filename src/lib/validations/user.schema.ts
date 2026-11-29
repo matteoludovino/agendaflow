@@ -1,10 +1,7 @@
 import { z } from "zod"
 
 export const profileSchema = z.object({
-  name: z
-    .string()
-    .min(2, "Nome deve ter ao menos 2 caracteres")
-    .max(80, "Nome muito longo"),
+  name: z.string().min(2, "Nome deve ter ao menos 2 caracteres").max(80, "Nome muito longo"),
   bio: z
     .string()
     .max(300, "Bio deve ter no máximo 300 caracteres")

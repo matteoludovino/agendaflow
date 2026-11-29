@@ -9,9 +9,7 @@ export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
 
 function findPlanByPriceId(priceId: string) {
-  return Object.values(PLANS).find(
-    (p) => p.stripePriceId && p.stripePriceId === priceId
-  )
+  return Object.values(PLANS).find((p) => p.stripePriceId && p.stripePriceId === priceId)
 }
 
 function nextMonthDate(): Date {
@@ -131,8 +129,7 @@ export async function POST(req: Request) {
 
       case "invoice.payment_failed": {
         const invoice = event.data.object as Stripe.Invoice
-        const customerId =
-          typeof invoice.customer === "string" ? invoice.customer : null
+        const customerId = typeof invoice.customer === "string" ? invoice.customer : null
         if (!customerId) break
 
         const user = await prisma.user.findFirst({

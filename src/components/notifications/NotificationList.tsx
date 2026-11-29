@@ -3,8 +3,15 @@
 import { useState, useTransition } from "react"
 import { useRouter } from "next/navigation"
 import {
-  Calendar, CalendarCheck, CalendarX, Bell,
-  DollarSign, Crown, Trash2, CheckCheck, Loader2,
+  Calendar,
+  CalendarCheck,
+  CalendarX,
+  Bell,
+  DollarSign,
+  Crown,
+  Trash2,
+  CheckCheck,
+  Loader2,
 } from "lucide-react"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
@@ -17,21 +24,22 @@ import {
 import type { Notification, NotificationType } from "@prisma/client"
 
 const ICONS: Record<NotificationType, React.ElementType> = {
-  APPOINTMENT_CREATED:   Calendar,
+  APPOINTMENT_CREATED: Calendar,
   APPOINTMENT_CONFIRMED: CalendarCheck,
   APPOINTMENT_CANCELLED: CalendarX,
-  APPOINTMENT_REMINDER:  Bell,
-  PAYMENT_RECEIVED:      DollarSign,
-  PLAN_UPGRADED:         Crown,
+  APPOINTMENT_REMINDER: Bell,
+  PAYMENT_RECEIVED: DollarSign,
+  PLAN_UPGRADED: Crown,
 }
 
 const COLORS: Record<NotificationType, string> = {
-  APPOINTMENT_CREATED:   "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400",
-  APPOINTMENT_CONFIRMED: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400",
+  APPOINTMENT_CREATED: "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400",
+  APPOINTMENT_CONFIRMED:
+    "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400",
   APPOINTMENT_CANCELLED: "bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400",
-  APPOINTMENT_REMINDER:  "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400",
-  PAYMENT_RECEIVED:      "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400",
-  PLAN_UPGRADED:         "bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400",
+  APPOINTMENT_REMINDER: "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400",
+  PAYMENT_RECEIVED: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400",
+  PLAN_UPGRADED: "bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400",
 }
 
 interface NotificationListProps {
@@ -44,7 +52,7 @@ export function NotificationList({ notifications }: NotificationListProps) {
   const [deletingId, setDeletingId] = useState<string | null>(null)
 
   const unread = notifications.filter((n) => !n.isRead)
-  const read   = notifications.filter((n) => n.isRead)
+  const read = notifications.filter((n) => n.isRead)
 
   function handleMarkRead(id: string) {
     startTransition(async () => {
@@ -86,9 +94,7 @@ export function NotificationList({ notifications }: NotificationListProps) {
     <div className="space-y-6">
       {unread.length > 0 && (
         <div className="flex items-center justify-between">
-          <p className="text-sm font-medium">
-            Não lidas ({unread.length})
-          </p>
+          <p className="text-sm font-medium">Não lidas ({unread.length})</p>
           <button
             type="button"
             onClick={handleMarkAllRead}
@@ -117,7 +123,7 @@ export function NotificationList({ notifications }: NotificationListProps) {
               </p>
             )}
 
-            <div className="overflow-hidden rounded-xl border border-border divide-y divide-border">
+            <div className="divide-y divide-border overflow-hidden rounded-xl border border-border">
               {items.map((n) => {
                 const Icon = ICONS[n.type]
                 const color = COLORS[n.type]
@@ -131,15 +137,18 @@ export function NotificationList({ notifications }: NotificationListProps) {
                       !n.isRead && "bg-primary/[0.03]"
                     )}
                   >
-                    <div className={cn("flex h-9 w-9 shrink-0 items-center justify-center rounded-full", color)}>
+                    <div
+                      className={cn(
+                        "flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
+                        color
+                      )}
+                    >
                       <Icon className="h-4 w-4" />
                     </div>
 
-                    <div className="flex-1 min-w-0">
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <p className={cn("text-sm", !n.isRead && "font-semibold")}>
-                          {n.title}
-                        </p>
+                        <p className={cn("text-sm", !n.isRead && "font-semibold")}>{n.title}</p>
                         {!n.isRead && (
                           <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-primary" />
                         )}

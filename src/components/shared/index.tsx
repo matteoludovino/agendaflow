@@ -71,10 +71,7 @@ export function PageHeader({ title, description, action, className }: PageHeader
 
 import type { AppointmentStatus } from "@prisma/client"
 
-const STATUS_CONFIG: Record<
-  AppointmentStatus,
-  { label: string; className: string }
-> = {
+const STATUS_CONFIG: Record<AppointmentStatus, { label: string; className: string }> = {
   PENDING: {
     label: "Pendente",
     className: "bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400",
@@ -100,7 +97,12 @@ const STATUS_CONFIG: Record<
 export function StatusBadge({ status }: { status: AppointmentStatus }) {
   const { label, className } = STATUS_CONFIG[status]
   return (
-    <span className={cn("inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium", className)}>
+    <span
+      className={cn(
+        "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium",
+        className
+      )}
+    >
       {label}
     </span>
   )

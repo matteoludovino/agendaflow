@@ -20,13 +20,11 @@ export default async function NotificationsPage() {
   const unreadCount = notifications.filter((n) => !n.isRead).length
 
   return (
-    <div className="space-y-6 animate-fade-in">
+    <div className="animate-fade-in space-y-6">
       <PageHeader
         title="Notificações"
         description={
-          unreadCount > 0
-            ? `${unreadCount} não lida${unreadCount !== 1 ? "s" : ""}`
-            : "Tudo em dia"
+          unreadCount > 0 ? `${unreadCount} não lida${unreadCount !== 1 ? "s" : ""}` : "Tudo em dia"
         }
       />
       <NotificationList notifications={notifications} />

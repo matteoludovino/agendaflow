@@ -64,10 +64,7 @@ export const PLANS: Record<string, PlanConfig> = {
     price: 99,
     description: "Para agendas cheias, sem limite mensal",
     stripePriceId: process.env.STRIPE_BUSINESS_PRICE_ID ?? "",
-    features: [
-      "Tudo do Pro",
-      "Agendamentos ilimitados",
-    ],
+    features: ["Tudo do Pro", "Agendamentos ilimitados"],
     limits: {
       services: -1,
       appointmentsPerMonth: -1,

@@ -36,7 +36,11 @@ export function calculateAvailableSlots(params: SlotParams): string[] {
   const windowEnd = endH * 60 + endM
   const slots: string[] = []
 
-  for (let cursor = startH * 60 + startM; cursor + serviceDuration <= windowEnd; cursor += serviceDuration) {
+  for (
+    let cursor = startH * 60 + startM;
+    cursor + serviceDuration <= windowEnd;
+    cursor += serviceDuration
+  ) {
     const time = `${String(Math.floor(cursor / 60)).padStart(2, "0")}:${String(cursor % 60).padStart(2, "0")}`
     const slotStart = zonedDateTime(date, time, timeZone)
     const slotEnd = new Date(slotStart.getTime() + serviceDuration * MINUTE)
@@ -45,8 +49,7 @@ export function calculateAvailableSlots(params: SlotParams): string[] {
 
     const taken = existingAppointments.some(
       (apt) =>
-        slotStart.getTime() < apt.endAt.getTime() + bufferMinutes * MINUTE &&
-        slotEnd > apt.startAt
+        slotStart.getTime() < apt.endAt.getTime() + bufferMinutes * MINUTE && slotEnd > apt.startAt
     )
     if (!taken) slots.push(time)
   }

@@ -23,7 +23,6 @@ export function BlockedDatesManager({ blockedDates, today }: BlockedDatesManager
   const [reason, setReason] = useState("")
   const [confirmId, setConfirmId] = useState<string | null>(null)
 
-
   function handleAdd() {
     if (!selectedDate) {
       toast.error("Selecione uma data")
@@ -123,7 +122,8 @@ export function BlockedDatesManager({ blockedDates, today }: BlockedDatesManager
         <div className="overflow-hidden rounded-xl border border-border">
           <div className="border-b border-border bg-muted/40 px-4 py-2.5">
             <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              {sorted.length} data{sorted.length !== 1 ? "s" : ""} bloqueada{sorted.length !== 1 ? "s" : ""}
+              {sorted.length} data{sorted.length !== 1 ? "s" : ""} bloqueada
+              {sorted.length !== 1 ? "s" : ""}
             </span>
           </div>
 
@@ -141,14 +141,18 @@ export function BlockedDatesManager({ blockedDates, today }: BlockedDatesManager
                   )}
                 >
                   <div className="flex items-center gap-3">
-                    <div className={cn(
-                      "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
-                      isPast ? "bg-muted" : "bg-destructive/10"
-                    )}>
-                      <CalendarX className={cn(
-                        "h-4 w-4",
-                        isPast ? "text-muted-foreground" : "text-destructive"
-                      )} />
+                    <div
+                      className={cn(
+                        "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg",
+                        isPast ? "bg-muted" : "bg-destructive/10"
+                      )}
+                    >
+                      <CalendarX
+                        className={cn(
+                          "h-4 w-4",
+                          isPast ? "text-muted-foreground" : "text-destructive"
+                        )}
+                      />
                     </div>
                     <div>
                       <p className="text-sm font-medium">{formatDate(blocked.date, "UTC")}</p>

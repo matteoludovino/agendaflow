@@ -8,9 +8,7 @@ import { availabilitySchema, type AvailabilityInput } from "@/lib/validations/av
 import type { DayOfWeek } from "@prisma/client"
 import type { ActionResult } from "@/types"
 
-export async function saveAvailabilityAction(
-  data: AvailabilityInput
-): Promise<ActionResult> {
+export async function saveAvailabilityAction(data: AvailabilityInput): Promise<ActionResult> {
   const session = await auth()
   if (!session?.user?.id) return { success: false, error: "Não autorizado" }
 
@@ -58,10 +56,7 @@ export async function getAvailabilityAction() {
   })
 }
 
-export async function addBlockedDateAction(
-  date: string,
-  reason?: string
-): Promise<ActionResult> {
+export async function addBlockedDateAction(date: string, reason?: string): Promise<ActionResult> {
   const session = await auth()
   if (!session?.user?.id) return { success: false, error: "Não autorizado" }
 

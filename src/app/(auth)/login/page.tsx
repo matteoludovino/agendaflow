@@ -33,9 +33,7 @@ export default function LoginPage() {
     <div className="animate-fade-in space-y-6">
       <div className="space-y-1 text-center">
         <h1 className="text-2xl font-bold tracking-tight">Entrar</h1>
-        <p className="text-sm text-muted-foreground">
-          Bem-vindo de volta à sua conta
-        </p>
+        <p className="text-sm text-muted-foreground">Bem-vindo de volta à sua conta</p>
       </div>
 
       <button

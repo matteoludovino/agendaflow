@@ -34,9 +34,7 @@ const profileSettingsSchema = profileSchema.extend({
   bookingBuffer: z.coerce.number().int().min(0).max(60).default(0),
 })
 
-export async function updateProfileSettingsAction(
-  formData: FormData
-): Promise<ActionResult> {
+export async function updateProfileSettingsAction(formData: FormData): Promise<ActionResult> {
   const session = await auth()
   if (!session?.user?.id) return { success: false, error: "Não autorizado" }
 
@@ -70,7 +68,10 @@ export async function updateSlugAction(newSlug: string): Promise<ActionResult> {
   })
 
   if (user?.plan === "FREE") {
-    return { success: false, error: "Slug personalizado disponível apenas no plano Pro ou superior" }
+    return {
+      success: false,
+      error: "Slug personalizado disponível apenas no plano Pro ou superior",
+    }
   }
 
   const slug = slugify(newSlug)
