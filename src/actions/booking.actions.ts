@@ -50,13 +50,14 @@ async function slotsFor(
   if (date < today || date > addDaysTo(today, BOOKING_CONFIG.maxAdvanceDays)) return []
 
   const day = zonedDayRange(date, timeZone)
-  const [service, availability, blocked, appointments] = await Promise.all([
+  const [service, windows, blocked, appointments] = await Promise.all([
     db.service.findUnique({
       where: { id: serviceId, userId: professionalId, isActive: true },
       select: { duration: true },
     }),
-    db.availability.findUnique({
-      where: { userId_dayOfWeek: { userId: professionalId, dayOfWeek: weekdayOf(date) } },
+    db.availability.findMany({
+      where: { userId: professionalId, dayOfWeek: weekdayOf(date), isActive: true },
+      select: { startTime: true, endTime: true },
     }),
     db.blockedDate.findFirst({
       where: { userId: professionalId, date: calendarDateDbRange(date) },
@@ -73,13 +74,12 @@ async function slotsFor(
     }),
   ])
 
-  if (!service || !availability?.isActive || blocked) return []
+  if (!service || windows.length === 0 || blocked) return []
 
   return calculateAvailableSlots({
     date,
     timeZone,
-    availabilityStart: availability.startTime,
-    availabilityEnd: availability.endTime,
+    windows,
     serviceDuration: service.duration,
     bufferMinutes: professional.bookingBuffer,
     existingAppointments: appointments,

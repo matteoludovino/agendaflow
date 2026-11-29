@@ -102,6 +102,28 @@ describe("available slots", () => {
     expect(await slotsOn(pro, "02/12/2026")).toEqual([])
   })
 
+  it("cover every window of the day, and only active ones", async () => {
+    const pro = await professional()
+    await prisma.availability.deleteMany({ where: { userId: pro.id } })
+    await prisma.availability.createMany({
+      data: [
+        { userId: pro.id, dayOfWeek: "WEDNESDAY", startTime: "08:00", endTime: "10:00" },
+        { userId: pro.id, dayOfWeek: "WEDNESDAY", startTime: "14:00", endTime: "16:00" },
+        {
+          userId: pro.id,
+          dayOfWeek: "WEDNESDAY",
+          startTime: "19:00",
+          endTime: "21:00",
+          isActive: false,
+        },
+      ],
+    })
+    expect(await slotsOn(pro)).toEqual(["08:00", "09:00", "14:00", "15:00"])
+    expect((await createAppointmentAction(booking(pro, "14:00"))).success).toBe(true)
+    expect((await createAppointmentAction(booking(pro, "12:00"))).success).toBe(false)
+    expect(await slotsOn(pro)).toEqual(["08:00", "09:00", "15:00"])
+  })
+
   it("skip appointments and the buffer after them", async () => {
     const pro = await professional({ buffer: 30 })
     await addAppointment(pro, `${DAY}T12:00:00Z`) // 09:00–10:00, then 30 min of buffer

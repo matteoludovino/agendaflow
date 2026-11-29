@@ -142,8 +142,8 @@ model Availability {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  @@unique([userId, dayOfWeek])
-  @@index([userId])
+  /// One row per time window; a day may have several (a lunch break splits it in two).
+  @@index([userId, dayOfWeek])
 }
 
 model BlockedDate {

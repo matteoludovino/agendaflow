@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma"
 import { calendarDateDbRange, calendarDateToDb, todayIn } from "@/lib/time"
 import { revalidatePath } from "next/cache"
 import { availabilitySchema, type AvailabilityInput } from "@/lib/validations/availability.schema"
-import type { DayOfWeek } from "@prisma/client"
+import { rowsFromWeek } from "@/lib/weekly-hours"
 import type { ActionResult } from "@/types"
 
 export async function saveAvailabilityAction(data: AvailabilityInput): Promise<ActionResult> {
@@ -17,30 +17,14 @@ export async function saveAvailabilityAction(data: AvailabilityInput): Promise<A
     return { success: false, error: parsed.error.issues[0].message }
   }
 
-  await Promise.all(
-    parsed.data.days.map((day) =>
-      prisma.availability.upsert({
-        where: {
-          userId_dayOfWeek: {
-            userId: session.user.id,
-            dayOfWeek: day.dayOfWeek as DayOfWeek,
-          },
-        },
-        create: {
-          userId: session.user.id,
-          dayOfWeek: day.dayOfWeek as DayOfWeek,
-          startTime: day.startTime,
-          endTime: day.endTime,
-          isActive: day.isActive,
-        },
-        update: {
-          startTime: day.startTime,
-          endTime: day.endTime,
-          isActive: day.isActive,
-        },
-      })
-    )
-  )
+  // The week is replaced as a whole: windows can be added, moved and removed in one save.
+  const userId = session.user.id
+  await prisma.$transaction([
+    prisma.availability.deleteMany({ where: { userId } }),
+    prisma.availability.createMany({
+      data: rowsFromWeek(parsed.data.days).map((row) => ({ ...row, userId })),
+    }),
+  ])
 
   revalidatePath("/dashboard/availability")
   return { success: true, data: undefined }

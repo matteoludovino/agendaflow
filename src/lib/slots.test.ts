@@ -8,8 +8,7 @@ function slots(overrides: Partial<Parameters<typeof calculateAvailableSlots>[0]>
   return calculateAvailableSlots({
     date: "2026-12-02",
     timeZone: SP,
-    availabilityStart: "09:00",
-    availabilityEnd: "12:00",
+    windows: [{ startTime: "09:00", endTime: "12:00" }],
     serviceDuration: 60,
     bufferMinutes: 0,
     existingAppointments: [],
@@ -21,7 +20,9 @@ function slots(overrides: Partial<Parameters<typeof calculateAvailableSlots>[0]>
 describe("calculateAvailableSlots", () => {
   it("offers each start time whose whole service fits the window", () => {
     expect(slots()).toEqual(["09:00", "10:00", "11:00"])
-    expect(slots({ serviceDuration: 45, availabilityEnd: "11:00" })).toEqual(["09:00", "09:45"])
+    expect(
+      slots({ serviceDuration: 45, windows: [{ startTime: "09:00", endTime: "11:00" }] })
+    ).toEqual(["09:00", "09:45"])
   })
 
   it("leaves out times already past on the professional's clock", () => {
@@ -61,5 +62,17 @@ describe("calculateAvailableSlots", () => {
       "10:00",
       "11:00",
     ])
+  })
+
+  it("offers each window of the day, each from its own start", () => {
+    const lunchBreak = [
+      { startTime: "09:00", endTime: "12:00" },
+      { startTime: "13:30", endTime: "16:00" },
+    ]
+    expect(slots({ windows: lunchBreak })).toEqual(["09:00", "10:00", "11:00", "13:30", "14:30"])
+  })
+
+  it("offers nothing without windows", () => {
+    expect(slots({ windows: [] })).toEqual([])
   })
 })
