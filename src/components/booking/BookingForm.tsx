@@ -22,6 +22,8 @@ interface BookingFormProps {
 interface SuccessData {
   clientName: string
   clientEmail: string
+  manageUrl: string
+  calendarUrl: string
 }
 
 export function BookingForm({
@@ -52,6 +54,8 @@ export function BookingForm({
         servicePriceCents={servicePriceCents}
         date={date}
         time={time}
+        manageUrl={success.manageUrl}
+        calendarUrl={success.calendarUrl}
       />
     )
   }
@@ -79,7 +83,7 @@ export function BookingForm({
         return
       }
 
-      setSuccess({ clientName, clientEmail })
+      setSuccess({ clientName, clientEmail, ...result.data })
     })
   }
 

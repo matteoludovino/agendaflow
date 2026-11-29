@@ -24,6 +24,7 @@ export default defineConfig({
           setupFiles: ["test/integration/setup.ts"],
           env: {
             TZ: "UTC",
+            AUTH_SECRET: "integration-test-secret",
             DATABASE_URL:
               process.env.TEST_DATABASE_URL ??
               "postgresql://agendaflow:agendaflow@localhost:5442/agendaflow_test",

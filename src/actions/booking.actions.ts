@@ -7,6 +7,7 @@ import { countAppointmentsInMonth } from "@/lib/usage"
 import { isWithinLimit } from "@/lib/constants/plans"
 import { sendClientConfirmationEmail, sendProfessionalNotificationEmail } from "@/lib/email"
 import { FULL_THIS_MONTH, SLOT_TAKEN, isOverlap, lockProfessional, slotsFor } from "@/lib/booking"
+import { calendarFileUrl, manageUrl } from "@/lib/manage-link"
 import type { ActionResult } from "@/types"
 
 export async function getAvailableSlotsAction(params: {
@@ -19,7 +20,7 @@ export async function getAvailableSlotsAction(params: {
 
 export async function createAppointmentAction(
   data: unknown
-): Promise<ActionResult<{ appointmentId: string }>> {
+): Promise<ActionResult<{ appointmentId: string; manageUrl: string; calendarUrl: string }>> {
   const parsed = bookingSchema.safeParse(data)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0].message }
@@ -115,10 +116,14 @@ export async function createAppointmentAction(
     timezone: timeZone,
   }
 
+  const links = {
+    manageUrl: manageUrl(outcome.appointmentId),
+    calendarUrl: calendarFileUrl(outcome.appointmentId),
+  }
   await Promise.allSettled([
-    sendClientConfirmationEmail(emailParams),
+    sendClientConfirmationEmail({ ...emailParams, ...links }),
     sendProfessionalNotificationEmail(emailParams),
   ])
 
-  return { success: true, data: outcome }
+  return { success: true, data: { ...outcome, ...links } }
 }

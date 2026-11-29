@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma"
 vi.mock("@/lib/email", () => ({
   sendClientConfirmationEmail: vi.fn(async () => {}),
   sendProfessionalNotificationEmail: vi.fn(async () => {}),
+  sendProfessionalChangeEmail: vi.fn(async () => {}),
 }))
 
 beforeEach(async () => {

@@ -35,6 +35,11 @@ interface BookingCalendarProps {
   today: string
   /** Which clock the times are on ("horário de Brasília"). */
   timezoneNote: string
+  /** Where free times come from; by default, a new booking's. */
+  loadSlots?: (date: string) => Promise<string[]>
+  /** What choosing a time does; by default, go on to the booking form. */
+  onChoose?: (date: string, time: string) => Promise<void> | void
+  chooseLabel?: (time: string) => string
 }
 
 export function BookingCalendar({
@@ -45,6 +50,9 @@ export function BookingCalendar({
   blockedDates,
   today,
   timezoneNote,
+  loadSlots,
+  onChoose,
+  chooseLabel,
 }: BookingCalendarProps) {
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
@@ -104,11 +112,9 @@ export function BookingCalendar({
     setSlots([])
     setLoadingSlots(true)
 
-    const result = await getAvailableSlotsAction({
-      professionalId,
-      serviceId,
-      date: dateStr,
-    })
+    const result = loadSlots
+      ? await loadSlots(dateStr)
+      : await getAvailableSlotsAction({ professionalId, serviceId, date: dateStr })
 
     setSlots(result)
     setLoadingSlots(false)
@@ -116,7 +122,8 @@ export function BookingCalendar({
 
   function handleContinue() {
     if (!selectedDate || !selectedSlot) return
-    startTransition(() => {
+    startTransition(async () => {
+      if (onChoose) return onChoose(selectedDate, selectedSlot)
       router.push(
         `/${slug}/confirm?serviceId=${serviceId}&date=${selectedDate}&time=${encodeURIComponent(selectedSlot)}`
       )
@@ -249,7 +256,7 @@ export function BookingCalendar({
           {isPending ? (
             <Loader2 className="h-4 w-4 animate-spin" />
           ) : (
-            `Continuar com ${selectedSlot}`
+            (chooseLabel ?? ((time: string) => `Continuar com ${time}`))(selectedSlot)
           )}
         </button>
       )}

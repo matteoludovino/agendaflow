@@ -1,6 +1,6 @@
 import { formatDate, formatDateTime, formatPrice, formatDuration } from "@/lib/utils"
 import { timezoneLabel } from "@/lib/time"
-import { APP_CONFIG } from "@/lib/constants/config"
+import { APP_CONFIG, BOOKING_CONFIG } from "@/lib/constants/config"
 
 interface EmailData {
   to: string
@@ -90,11 +90,28 @@ export interface AppointmentEmailParams {
   timezone: string
 }
 
-export async function sendClientConfirmationEmail(params: AppointmentEmailParams): Promise<void> {
+export interface ClientEmailParams extends AppointmentEmailParams {
+  /** Where the client sees, cancels or moves the appointment. */
+  manageUrl: string
+  /** The appointment as a calendar (.ics) file. */
+  calendarUrl: string
+  /** A new booking, or one the client just moved. */
+  kind?: "booked" | "rescheduled"
+}
+
+function button(href: string, label: string, primary = false): string {
+  const colors = primary
+    ? "background:#09090b;color:#fff;"
+    : "background:#fff;color:#09090b;border:1px solid #e4e4e7;"
+  return `<a href="${href}" style="display:inline-block;${colors}padding:10px 16px;border-radius:6px;font-size:14px;font-weight:500;text-decoration:none;margin:0 8px 8px 0;">${label}</a>`
+}
+
+export async function sendClientConfirmationEmail(params: ClientEmailParams): Promise<void> {
+  const moved = params.kind === "rescheduled"
   const content = `
-    <h2 style="margin:0 0 8px;font-size:20px;color:#09090b;">✅ Agendamento confirmado!</h2>
+    <h2 style="margin:0 0 8px;font-size:20px;color:#09090b;">${moved ? "🔁 Agendamento remarcado" : "✅ Agendamento confirmado!"}</h2>
     <p style="margin:0 0 24px;color:#52525b;font-size:15px;">
-      Olá, <strong>${html(params.clientName)}</strong>! Seu agendamento foi confirmado com sucesso.
+      Olá, <strong>${html(params.clientName)}</strong>! ${moved ? "Seu agendamento foi para o novo horário abaixo." : "Seu agendamento foi confirmado com sucesso."}
     </p>
 
     <table width="100%" cellpadding="0" cellspacing="0"
@@ -137,15 +154,20 @@ export async function sendClientConfirmationEmail(params: AppointmentEmailParams
       </tr>
     </table>
 
+    <div style="margin-bottom:16px;">
+      ${button(params.calendarUrl, "Adicionar ao calendário", true)}
+      ${button(params.manageUrl, "Cancelar ou remarcar")}
+    </div>
     <p style="margin:0;color:#71717a;font-size:13px;line-height:1.6;">
-      Se precisar cancelar ou reagendar, entre em contato com o profissional diretamente pelo e-mail
+      Dá para cancelar ou remarcar pelo link até ${BOOKING_CONFIG.cancellationWindowHours} horas antes.
+      Depois disso, fale com o profissional:
       <a href="mailto:${html(params.professionalEmail)}" style="color:#09090b;">${html(params.professionalEmail)}</a>.
     </p>
   `
 
   await sendEmail({
     to: params.clientEmail,
-    subject: `Agendamento confirmado — ${params.serviceName} com ${params.professionalName}`,
+    subject: `${moved ? "Agendamento remarcado" : "Agendamento confirmado"} — ${params.serviceName} com ${params.professionalName}`,
     html: baseTemplate(content),
   })
 }
@@ -208,6 +230,28 @@ export async function sendProfessionalNotificationEmail(
   await sendEmail({
     to: params.professionalEmail,
     subject: `Novo agendamento: ${params.clientName} — ${formatDate(params.startAt, params.timezone)}`,
+    html: baseTemplate(content),
+  })
+}
+
+/** Tells the professional a client cancelled or moved their appointment through the link. */
+export async function sendProfessionalChangeEmail(
+  params: AppointmentEmailParams & { change: "cancelled" | "rescheduled"; previousStartAt?: Date }
+): Promise<void> {
+  const when = (at: Date) => formatDateTime(at, params.timezone)
+  const cancelled = params.change === "cancelled"
+  const content = `
+    <h2 style="margin:0 0 8px;font-size:20px;color:#09090b;">${cancelled ? "❌ Agendamento cancelado" : "🔁 Agendamento remarcado"}</h2>
+    <p style="margin:0 0 24px;color:#52525b;font-size:15px;">
+      <strong>${html(params.clientName)}</strong> ${cancelled ? "cancelou" : "remarcou"} ${html(params.serviceName)}
+      ${cancelled ? `de ${when(params.startAt)}.` : `de ${when(params.previousStartAt ?? params.startAt)} para <strong>${when(params.startAt)}</strong>.`}
+    </p>
+    ${button(`${APP_CONFIG.url}/dashboard/appointments`, "Ver no dashboard", true)}
+  `
+
+  await sendEmail({
+    to: params.professionalEmail,
+    subject: `${cancelled ? "Cancelado" : "Remarcado"}: ${params.clientName} — ${formatDate(params.startAt, params.timezone)}`,
     html: baseTemplate(content),
   })
 }
