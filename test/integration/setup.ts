@@ -6,6 +6,7 @@ vi.mock("@/lib/email", () => ({
   sendClientConfirmationEmail: vi.fn(async () => {}),
   sendProfessionalNotificationEmail: vi.fn(async () => {}),
   sendProfessionalChangeEmail: vi.fn(async () => {}),
+  sendReminderEmail: vi.fn(async () => true),
 }))
 
 beforeEach(async () => {

@@ -4,6 +4,8 @@ export interface PlanLimits {
   appointmentsPerMonth: number
   customSlug: boolean
   removeAgendaflowBranding: boolean
+  /** Clients get an email reminder the day before. */
+  reminderEmails: boolean
 }
 
 export interface PlanConfig {
@@ -36,6 +38,7 @@ export const PLANS: Record<string, PlanConfig> = {
       appointmentsPerMonth: 20,
       customSlug: false,
       removeAgendaflowBranding: false,
+      reminderEmails: false,
     },
   },
   PRO: {
@@ -49,6 +52,7 @@ export const PLANS: Record<string, PlanConfig> = {
       "Serviços ilimitados",
       "200 agendamentos/mês",
       "Link personalizado",
+      "Lembrete por e-mail na véspera",
       "Sua página sem a marca AgendaFlow",
     ],
     limits: {
@@ -56,6 +60,7 @@ export const PLANS: Record<string, PlanConfig> = {
       appointmentsPerMonth: 200,
       customSlug: true,
       removeAgendaflowBranding: true,
+      reminderEmails: true,
     },
   },
   BUSINESS: {
@@ -70,6 +75,7 @@ export const PLANS: Record<string, PlanConfig> = {
       appointmentsPerMonth: -1,
       customSlug: true,
       removeAgendaflowBranding: true,
+      reminderEmails: true,
     },
   },
 }

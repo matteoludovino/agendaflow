@@ -17,6 +17,7 @@ const COMPARISON_ROWS = [
   { label: "Serviços cadastrados", free: "Até 3", pro: "Ilimitados", business: "Ilimitados" },
   { label: "Agendamentos/mês", free: "20", pro: "200", business: "Ilimitados" },
   { label: "Link personalizado", free: false, pro: true, business: true },
+  { label: "Lembrete na véspera", free: false, pro: true, business: true },
   { label: "Sem marca AgendaFlow", free: false, pro: true, business: true },
 ]
 

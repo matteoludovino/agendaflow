@@ -18,14 +18,16 @@ function html(text: string): string {
     .replace(/'/g, "&#39;")
 }
 
-async function sendEmail(data: EmailData): Promise<void> {
+/** Sends through Resend; false when it couldn't (no key, or Resend refused or was unreachable). */
+async function sendEmail(data: EmailData): Promise<boolean> {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
     console.warn("[email] RESEND_API_KEY não configurado — e-mail ignorado")
-    return
+    return false
   }
 
   const res = await fetch("https://api.resend.com/emails", {
+    signal: AbortSignal.timeout(10_000),
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -42,7 +44,9 @@ async function sendEmail(data: EmailData): Promise<void> {
   if (!res.ok) {
     const body = await res.text()
     console.error("[email] Falha ao enviar:", body)
+    return false
   }
+  return true
 }
 
 function baseTemplate(content: string): string {
@@ -252,6 +256,35 @@ export async function sendProfessionalChangeEmail(
   await sendEmail({
     to: params.professionalEmail,
     subject: `${cancelled ? "Cancelado" : "Remarcado"}: ${params.clientName} — ${formatDate(params.startAt, params.timezone)}`,
+    html: baseTemplate(content),
+  })
+}
+
+/** The day-before reminder to the client, with the same links as the confirmation. */
+export async function sendReminderEmail(
+  params: AppointmentEmailParams & { manageUrl: string; calendarUrl: string }
+): Promise<boolean> {
+  const content = `
+    <h2 style="margin:0 0 8px;font-size:20px;color:#09090b;">⏰ Lembrete do seu agendamento</h2>
+    <p style="margin:0 0 24px;color:#52525b;font-size:15px;">
+      Olá, <strong>${html(params.clientName)}</strong>! Seu horário com
+      <strong>${html(params.professionalName)}</strong> é
+      <strong>${formatDateTime(params.startAt, params.timezone)}</strong> (${timezoneLabel(params.timezone)}):
+      ${html(params.serviceName)}, ${formatDuration(params.serviceDuration)}.
+    </p>
+    <div style="margin-bottom:16px;">
+      ${button(params.calendarUrl, "Adicionar ao calendário", true)}
+      ${button(params.manageUrl, "Ver o agendamento")}
+    </div>
+    <p style="margin:0;color:#71717a;font-size:13px;line-height:1.6;">
+      Não vai conseguir ir? Avise o profissional:
+      <a href="mailto:${html(params.professionalEmail)}" style="color:#09090b;">${html(params.professionalEmail)}</a>.
+    </p>
+  `
+
+  return sendEmail({
+    to: params.clientEmail,
+    subject: `Lembrete: ${params.serviceName} com ${params.professionalName} — ${formatDateTime(params.startAt, params.timezone)}`,
     html: baseTemplate(content),
   })
 }
