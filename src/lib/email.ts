@@ -8,6 +8,16 @@ interface EmailData {
   html: string
 }
 
+/** Clients type their own name and email: escape everything a person typed before it goes in HTML. */
+function html(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+}
+
 async function sendEmail(data: EmailData): Promise<void> {
   const apiKey = process.env.RESEND_API_KEY
   if (!apiKey) {
@@ -84,7 +94,7 @@ export async function sendClientConfirmationEmail(params: AppointmentEmailParams
   const content = `
     <h2 style="margin:0 0 8px;font-size:20px;color:#09090b;">✅ Agendamento confirmado!</h2>
     <p style="margin:0 0 24px;color:#52525b;font-size:15px;">
-      Olá, <strong>${params.clientName}</strong>! Seu agendamento foi confirmado com sucesso.
+      Olá, <strong>${html(params.clientName)}</strong>! Seu agendamento foi confirmado com sucesso.
     </p>
 
     <table width="100%" cellpadding="0" cellspacing="0"
@@ -95,13 +105,13 @@ export async function sendClientConfirmationEmail(params: AppointmentEmailParams
             <tr>
               <td style="padding:6px 0;color:#71717a;font-size:13px;width:120px;">Serviço</td>
               <td style="padding:6px 0;color:#09090b;font-size:14px;font-weight:500;">
-                ${params.serviceName}
+                ${html(params.serviceName)}
               </td>
             </tr>
             <tr>
               <td style="padding:6px 0;color:#71717a;font-size:13px;">Profissional</td>
               <td style="padding:6px 0;color:#09090b;font-size:14px;font-weight:500;">
-                ${params.professionalName}
+                ${html(params.professionalName)}
               </td>
             </tr>
             <tr>
@@ -129,7 +139,7 @@ export async function sendClientConfirmationEmail(params: AppointmentEmailParams
 
     <p style="margin:0;color:#71717a;font-size:13px;line-height:1.6;">
       Se precisar cancelar ou reagendar, entre em contato com o profissional diretamente pelo e-mail
-      <a href="mailto:${params.professionalEmail}" style="color:#09090b;">${params.professionalEmail}</a>.
+      <a href="mailto:${html(params.professionalEmail)}" style="color:#09090b;">${html(params.professionalEmail)}</a>.
     </p>
   `
 
@@ -146,7 +156,7 @@ export async function sendProfessionalNotificationEmail(
   const content = `
     <h2 style="margin:0 0 8px;font-size:20px;color:#09090b;">📅 Novo agendamento!</h2>
     <p style="margin:0 0 24px;color:#52525b;font-size:15px;">
-      <strong>${params.clientName}</strong> agendou um horário com você.
+      <strong>${html(params.clientName)}</strong> agendou um horário com você.
     </p>
 
     <table width="100%" cellpadding="0" cellspacing="0"
@@ -157,19 +167,19 @@ export async function sendProfessionalNotificationEmail(
             <tr>
               <td style="padding:6px 0;color:#71717a;font-size:13px;width:120px;">Cliente</td>
               <td style="padding:6px 0;color:#09090b;font-size:14px;font-weight:500;">
-                ${params.clientName}
+                ${html(params.clientName)}
               </td>
             </tr>
             <tr>
               <td style="padding:6px 0;color:#71717a;font-size:13px;">E-mail</td>
               <td style="padding:6px 0;font-size:14px;">
-                <a href="mailto:${params.clientEmail}" style="color:#09090b;">${params.clientEmail}</a>
+                <a href="mailto:${html(params.clientEmail)}" style="color:#09090b;">${html(params.clientEmail)}</a>
               </td>
             </tr>
             <tr>
               <td style="padding:6px 0;color:#71717a;font-size:13px;">Serviço</td>
               <td style="padding:6px 0;color:#09090b;font-size:14px;font-weight:500;">
-                ${params.serviceName}
+                ${html(params.serviceName)}
               </td>
             </tr>
             <tr>
