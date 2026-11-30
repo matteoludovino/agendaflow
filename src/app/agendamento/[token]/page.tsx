@@ -23,6 +23,8 @@ const STATUS: Record<string, string> = {
   NO_SHOW: "Não compareceu",
 }
 
+const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1)
+
 /** The client's own page for one appointment, reached from the link in their email. */
 export default async function ClientAppointmentPage({ params }: PageProps) {
   const { token } = await params
@@ -49,7 +51,9 @@ export default async function ClientAppointmentPage({ params }: PageProps) {
         <dd className="font-medium">{service.name}</dd>
         <dt className="text-muted-foreground">Data e hora</dt>
         <dd className="font-medium">
-          {formatInZone(appointment.startAt, "EEEE, dd 'de' MMMM 'às' HH:mm", timeZone)}
+          {sentenceCase(
+            formatInZone(appointment.startAt, "EEEE, dd 'de' MMMM 'às' HH:mm", timeZone)
+          )}
           <span className="block text-xs font-normal text-muted-foreground">
             {timezoneLabel(timeZone)}
           </span>

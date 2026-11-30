@@ -24,7 +24,9 @@ interface BookingSuccessProps {
 function formatBookingDate(dateStr: string): string {
   try {
     const d = parse(dateStr, "yyyy-MM-dd", new Date())
-    return format(d, "EEEE, dd 'de' MMMM 'de' yyyy", { locale: ptBR })
+    // "Sexta-feira, 04 de dezembro de 2026": only the first letter goes uppercase.
+    const text = format(d, "EEEE, dd 'de' MMMM 'de' yyyy", { locale: ptBR })
+    return text.charAt(0).toUpperCase() + text.slice(1)
   } catch {
     return dateStr
   }
@@ -83,7 +85,7 @@ export function BookingSuccess({
         <div className="space-y-2.5 border-t border-border pt-4">
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">Data</span>
-            <span className="font-medium capitalize">{formatBookingDate(date)}</span>
+            <span className="font-medium">{formatBookingDate(date)}</span>
           </div>
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">Horário</span>

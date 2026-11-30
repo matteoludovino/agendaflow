@@ -19,7 +19,9 @@ export const metadata: Metadata = { title: "Confirmar agendamento" }
 function formatBookingDate(dateStr: string): string {
   try {
     const d = parse(dateStr, "yyyy-MM-dd", new Date())
-    return format(d, "EEEE, dd 'de' MMMM 'de' yyyy", { locale: ptBR })
+    // "Sexta-feira, 04 de dezembro de 2026": only the first letter goes uppercase.
+    const text = format(d, "EEEE, dd 'de' MMMM 'de' yyyy", { locale: ptBR })
+    return text.charAt(0).toUpperCase() + text.slice(1)
   } catch {
     return dateStr
   }
@@ -85,7 +87,7 @@ export default async function ConfirmPage({ params, searchParams }: PageProps) {
             <div className="space-y-2.5 border-t border-border pt-4">
               <div className="flex items-center gap-3 text-sm">
                 <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
-                <span className="capitalize">{formatBookingDate(date)}</span>
+                <span>{formatBookingDate(date)}</span>
               </div>
               <div className="flex items-center gap-3 text-sm">
                 <Clock className="h-4 w-4 shrink-0 text-muted-foreground" />
