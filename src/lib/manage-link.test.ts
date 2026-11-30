@@ -21,6 +21,15 @@ describe("manage links", () => {
     expect(appointmentIdFromToken("")).toBeNull()
   })
 
+  it("work with the secret under its older name, as Auth.js does", () => {
+    const token = manageToken("cmabc123")
+    delete process.env.AUTH_SECRET
+    process.env.NEXTAUTH_SECRET = "test-secret-for-manage-links"
+    expect(appointmentIdFromToken(token)).toBe("cmabc123")
+    delete process.env.NEXTAUTH_SECRET
+    process.env.AUTH_SECRET = "test-secret-for-manage-links"
+  })
+
   it("depend on the secret", () => {
     const token = manageToken("cmabc123")
     process.env.AUTH_SECRET = "another-secret"

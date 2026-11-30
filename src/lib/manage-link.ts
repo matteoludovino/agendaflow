@@ -3,14 +3,15 @@ import { APP_CONFIG } from "@/lib/constants/config"
 
 /**
  * The link a client gets to see, cancel or move their appointment without an account:
- * /agendamento/<id>.<signature>. The signature is an HMAC of the id with AUTH_SECRET, so a link
+ * /agendamento/<id>.<signature>. The signature is an HMAC of the id with the Auth.js secret, so a link
  * can't be guessed or forged, and it never expires (the appointment's own state decides what
  * it still allows). Server only.
  */
 
 function signature(appointmentId: string): string {
-  const secret = process.env.AUTH_SECRET
-  if (!secret) throw new Error("AUTH_SECRET is not set")
+  // The same secret Auth.js signs sessions with, under either of the names it accepts.
+  const secret = process.env.AUTH_SECRET ?? process.env.NEXTAUTH_SECRET
+  if (!secret) throw new Error("AUTH_SECRET (or NEXTAUTH_SECRET) is not set")
   return createHmac("sha256", secret)
     .update(`manage-appointment:${appointmentId}`)
     .digest("base64url")
