@@ -1,7 +1,8 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
-import { auth } from "@/lib/auth"
+import { auth, signOut } from "@/lib/auth"
+import { BillingUnavailableError, deleteAccount } from "@/lib/account"
 import { prisma } from "@/lib/prisma"
 import { profileSchema } from "@/lib/validations/user.schema"
 import { slugify } from "@/lib/utils"
@@ -129,4 +130,35 @@ export async function getCurrentUserAction() {
       onboardingDone: true,
     },
   })
+}
+
+/** LGPD: a professional deletes their account, after typing their email to confirm. */
+export async function deleteAccountAction(confirmEmail: string): Promise<ActionResult> {
+  const session = await auth()
+  if (!session?.user?.id) return { success: false, error: "Não autorizado" }
+
+  const user = await prisma.user.findUnique({
+    where: { id: session.user.id },
+    select: { email: true },
+  })
+  if (!user) return { success: false, error: "Conta não encontrada" }
+  if (confirmEmail.trim().toLowerCase() !== user.email.toLowerCase()) {
+    return { success: false, error: "Digite o e-mail da conta para confirmar" }
+  }
+
+  try {
+    await deleteAccount(session.user.id)
+  } catch (error) {
+    if (error instanceof BillingUnavailableError) {
+      return {
+        success: false,
+        error:
+          "Não conseguimos cancelar sua assinatura agora, então nada foi apagado. Tente de novo em instantes.",
+      }
+    }
+    throw error
+  }
+
+  await signOut({ redirectTo: "/" })
+  return { success: true, data: undefined }
 }

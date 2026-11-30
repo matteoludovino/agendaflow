@@ -52,16 +52,22 @@ export default async function BookingLayout({ children, params }: BookingLayoutP
 
       <main className="mx-auto max-w-3xl px-4 py-8 md:py-12">{children}</main>
 
-      {branded && (
-        <footer className="mt-16 border-t border-border py-6 text-center">
-          <p className="text-xs text-muted-foreground">
-            Agendamento via{" "}
-            <Link href="/" className="font-medium hover:text-foreground">
-              {APP_CONFIG.name}
-            </Link>
-          </p>
-        </footer>
-      )}
+      <footer className="mt-16 border-t border-border py-6 text-center">
+        <p className="text-xs text-muted-foreground">
+          {branded && (
+            <>
+              Agendamento via{" "}
+              <Link href="/" className="font-medium hover:text-foreground">
+                {APP_CONFIG.name}
+              </Link>{" "}
+              ·{" "}
+            </>
+          )}
+          <Link href="/privacidade" className="hover:text-foreground">
+            Privacidade
+          </Link>
+        </p>
+      </footer>
     </div>
   )
 }

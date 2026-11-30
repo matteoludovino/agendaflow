@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 import { PageHeader } from "@/components/shared/index"
+import { DeleteAccount } from "@/components/settings/DeleteAccount"
 import { getPlanLabel } from "@/lib/constants/plans"
 import { User, CreditCard, Bell, ChevronRight, Crown } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -92,6 +93,18 @@ export default async function SettingsPage() {
           Conta: <span className="font-medium text-foreground">{user?.email}</span>
         </p>
       </div>
+
+      {user && <DeleteAccount email={user.email} />}
+
+      <p className="text-center text-xs text-muted-foreground">
+        <Link href="/privacidade" className="underline hover:text-foreground">
+          Política de privacidade
+        </Link>{" "}
+        ·{" "}
+        <Link href="/termos" className="underline hover:text-foreground">
+          Termos de uso
+        </Link>
+      </p>
     </div>
   )
 }

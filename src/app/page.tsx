@@ -481,6 +481,12 @@ export default function HomePage() {
               <Link href="/register" className="hover:text-zinc-700">
                 Cadastrar
               </Link>
+              <Link href="/privacidade" className="hover:text-zinc-700">
+                Privacidade
+              </Link>
+              <Link href="/termos" className="hover:text-zinc-700">
+                Termos
+              </Link>
             </div>
             <p className="text-sm text-zinc-400">
               © {new Date().getFullYear()} AgendaFlow · Feito no Brasil 🇧🇷

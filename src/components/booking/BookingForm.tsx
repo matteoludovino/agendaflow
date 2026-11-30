@@ -167,6 +167,13 @@ export function BookingForm({
       >
         {isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : "Confirmar agendamento"}
       </button>
+      <p className="text-center text-xs text-muted-foreground">
+        Seus dados vão para {professionalName ?? "o profissional"}, para o atendimento. Veja a{" "}
+        <a href="/privacidade" target="_blank" className="underline hover:text-foreground">
+          política de privacidade
+        </a>
+        .
+      </p>
     </form>
   )
 }
