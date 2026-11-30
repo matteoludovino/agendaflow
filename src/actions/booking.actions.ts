@@ -17,7 +17,7 @@ import {
 } from "@/lib/booking"
 import { consume } from "@/lib/rate-limit"
 import { clientIp } from "@/lib/request"
-import { calendarFileUrl, manageUrl } from "@/lib/manage-link"
+import { clientLinks, type ClientLinks } from "@/lib/manage-link"
 import type { ActionResult } from "@/types"
 
 export async function getAvailableSlotsAction(params: {
@@ -30,7 +30,7 @@ export async function getAvailableSlotsAction(params: {
 
 export async function createAppointmentAction(
   data: unknown
-): Promise<ActionResult<{ appointmentId: string; manageUrl: string; calendarUrl: string }>> {
+): Promise<ActionResult<{ appointmentId: string } & Partial<ClientLinks>>> {
   const parsed = bookingSchema.safeParse(data)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0].message }
@@ -139,10 +139,8 @@ export async function createAppointmentAction(
     timezone: timeZone,
   }
 
-  const links = {
-    manageUrl: manageUrl(outcome.appointmentId),
-    calendarUrl: calendarFileUrl(outcome.appointmentId),
-  }
+  // The appointment is saved: missing links must not turn it into an error for the client.
+  const links = clientLinks(outcome.appointmentId) ?? {}
   await Promise.allSettled([
     sendClientConfirmationEmail({ ...emailParams, ...links }),
     sendProfessionalNotificationEmail(emailParams),

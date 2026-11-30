@@ -95,10 +95,10 @@ export interface AppointmentEmailParams {
 }
 
 export interface ClientEmailParams extends AppointmentEmailParams {
-  /** Where the client sees, cancels or moves the appointment. */
-  manageUrl: string
+  /** Where the client sees, cancels or moves the appointment (absent if links can't be signed). */
+  manageUrl?: string
   /** The appointment as a calendar (.ics) file. */
-  calendarUrl: string
+  calendarUrl?: string
   /** A new booking, or one the client just moved. */
   kind?: "booked" | "rescheduled"
 }
@@ -158,7 +158,9 @@ export async function sendClientConfirmationEmail(params: ClientEmailParams): Pr
       </tr>
     </table>
 
-    <div style="margin-bottom:16px;">
+    ${
+      params.manageUrl && params.calendarUrl
+        ? `<div style="margin-bottom:16px;">
       ${button(params.calendarUrl, "Adicionar ao calendário", true)}
       ${button(params.manageUrl, "Cancelar ou remarcar")}
     </div>
@@ -166,7 +168,12 @@ export async function sendClientConfirmationEmail(params: ClientEmailParams): Pr
       Dá para cancelar ou remarcar pelo link até ${BOOKING_CONFIG.cancellationWindowHours} horas antes.
       Depois disso, fale com o profissional:
       <a href="mailto:${html(params.professionalEmail)}" style="color:#09090b;">${html(params.professionalEmail)}</a>.
-    </p>
+    </p>`
+        : `<p style="margin:0;color:#71717a;font-size:13px;line-height:1.6;">
+      Para cancelar ou remarcar, fale com o profissional:
+      <a href="mailto:${html(params.professionalEmail)}" style="color:#09090b;">${html(params.professionalEmail)}</a>.
+    </p>`
+    }
   `
 
   await sendEmail({
@@ -262,7 +269,7 @@ export async function sendProfessionalChangeEmail(
 
 /** The day-before reminder to the client, with the same links as the confirmation. */
 export async function sendReminderEmail(
-  params: AppointmentEmailParams & { manageUrl: string; calendarUrl: string }
+  params: AppointmentEmailParams & { manageUrl?: string; calendarUrl?: string }
 ): Promise<boolean> {
   const content = `
     <h2 style="margin:0 0 8px;font-size:20px;color:#09090b;">⏰ Lembrete do seu agendamento</h2>
@@ -272,10 +279,14 @@ export async function sendReminderEmail(
       <strong>${formatDateTime(params.startAt, params.timezone)}</strong> (${timezoneLabel(params.timezone)}):
       ${html(params.serviceName)}, ${formatDuration(params.serviceDuration)}.
     </p>
-    <div style="margin-bottom:16px;">
+    ${
+      params.manageUrl && params.calendarUrl
+        ? `<div style="margin-bottom:16px;">
       ${button(params.calendarUrl, "Adicionar ao calendário", true)}
       ${button(params.manageUrl, "Ver o agendamento")}
-    </div>
+    </div>`
+        : ""
+    }
     <p style="margin:0;color:#71717a;font-size:13px;line-height:1.6;">
       Não vai conseguir ir? Avise o profissional:
       <a href="mailto:${html(params.professionalEmail)}" style="color:#09090b;">${html(params.professionalEmail)}</a>.

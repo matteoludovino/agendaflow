@@ -158,6 +158,20 @@ describe("booking", () => {
     expect(sendProfessionalNotificationEmail).toHaveBeenCalledOnce()
   })
 
+  it("still books, without links, when the link secret is missing", async () => {
+    const pro = await professional()
+    vi.stubEnv("AUTH_SECRET", "")
+    vi.spyOn(console, "error").mockImplementation(() => {})
+    const result = await createAppointmentAction(booking(pro, "09:00"))
+    vi.unstubAllEnvs()
+    vi.mocked(console.error).mockRestore()
+
+    expect(result).toEqual({ success: true, data: { appointmentId: expect.any(String) } })
+    expect(sendClientConfirmationEmail).toHaveBeenCalledWith(
+      expect.not.objectContaining({ manageUrl: expect.anything() })
+    )
+  })
+
   it("refuses a time that isn't offered", async () => {
     const pro = await professional()
     for (const time of ["08:00", "09:30", "12:00"]) {

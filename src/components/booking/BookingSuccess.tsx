@@ -17,8 +17,8 @@ interface BookingSuccessProps {
   servicePriceCents: number
   date: string
   time: string
-  manageUrl: string
-  calendarUrl: string
+  manageUrl?: string
+  calendarUrl?: string
 }
 
 function formatBookingDate(dateStr: string): string {
@@ -100,29 +100,40 @@ export function BookingSuccess({
         </div>
       </div>
 
-      <div className="mb-4 grid w-full grid-cols-2 gap-2">
-        <a
-          href={calendarUrl}
-          className="flex items-center justify-center gap-2 rounded-lg border border-border px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
-        >
-          <CalendarPlus className="h-4 w-4" />
-          Adicionar ao calendário
-        </a>
-        <a
-          href={manageUrl}
-          className="flex items-center justify-center rounded-lg border border-border px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
-        >
-          Cancelar ou remarcar
-        </a>
-      </div>
+      {manageUrl && calendarUrl ? (
+        <>
+          <div className="mb-4 grid w-full grid-cols-2 gap-2">
+            <a
+              href={calendarUrl}
+              className="flex items-center justify-center gap-2 rounded-lg border border-border px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
+            >
+              <CalendarPlus className="h-4 w-4" />
+              Adicionar ao calendário
+            </a>
+            <a
+              href={manageUrl}
+              className="flex items-center justify-center rounded-lg border border-border px-3 py-2.5 text-sm font-medium transition-colors hover:bg-muted"
+            >
+              Cancelar ou remarcar
+            </a>
+          </div>
 
-      <div className="mb-6 flex w-full items-start gap-2 rounded-lg bg-amber-50 p-3 text-left dark:bg-amber-900/20">
-        <Mail className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-        <p className="text-xs text-amber-700 dark:text-amber-400">
-          Os mesmos links estão no e-mail de confirmação: dá para cancelar ou remarcar até{" "}
-          {BOOKING_CONFIG.cancellationWindowHours} horas antes.
-        </p>
-      </div>
+          <div className="mb-6 flex w-full items-start gap-2 rounded-lg bg-amber-50 p-3 text-left dark:bg-amber-900/20">
+            <Mail className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+            <p className="text-xs text-amber-700 dark:text-amber-400">
+              Os mesmos links estão no e-mail de confirmação: dá para cancelar ou remarcar até{" "}
+              {BOOKING_CONFIG.cancellationWindowHours} horas antes.
+            </p>
+          </div>
+        </>
+      ) : (
+        <div className="mb-6 flex w-full items-start gap-2 rounded-lg bg-amber-50 p-3 text-left dark:bg-amber-900/20">
+          <Mail className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
+          <p className="text-xs text-amber-700 dark:text-amber-400">
+            Guarde o e-mail de confirmação. Para cancelar ou remarcar, fale com o profissional.
+          </p>
+        </div>
+      )}
 
       <Link
         href={`/${professionalSlug}`}

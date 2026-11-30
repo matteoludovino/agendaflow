@@ -1,6 +1,6 @@
-import { beforeAll, describe, expect, it } from "vitest"
+import { beforeAll, describe, expect, it, vi } from "vitest"
 import { calendarFile } from "./ics"
-import { appointmentIdFromToken, manageToken } from "./manage-link"
+import { appointmentIdFromToken, clientLinks, manageToken } from "./manage-link"
 
 beforeAll(() => {
   process.env.AUTH_SECRET = "test-secret-for-manage-links"
@@ -28,6 +28,18 @@ describe("manage links", () => {
     expect(appointmentIdFromToken(token)).toBe("cmabc123")
     delete process.env.NEXTAUTH_SECRET
     process.env.AUTH_SECRET = "test-secret-for-manage-links"
+  })
+
+  it("without any secret: no links, and every token is simply not found", () => {
+    const token = manageToken("cmabc123")
+    delete process.env.AUTH_SECRET
+    const error = vi.spyOn(console, "error").mockImplementation(() => {})
+    expect(clientLinks("cmabc123")).toBeNull()
+    expect(appointmentIdFromToken(token)).toBeNull()
+    expect(appointmentIdFromToken("x.y")).toBeNull()
+    error.mockRestore()
+    process.env.AUTH_SECRET = "test-secret-for-manage-links"
+    expect(clientLinks("cmabc123")?.manageUrl).toContain(`/agendamento/${token}`)
   })
 
   it("depend on the secret", () => {

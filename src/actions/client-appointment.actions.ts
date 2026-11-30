@@ -3,7 +3,7 @@
 import { prisma } from "@/lib/prisma"
 import { FULL_THIS_MONTH, SLOT_TAKEN, isOverlap, lockProfessional, slotsFor } from "@/lib/booking"
 import { appointmentForToken, clientChanges } from "@/lib/client-appointment"
-import { calendarFileUrl, manageUrl } from "@/lib/manage-link"
+import { clientLinks } from "@/lib/manage-link"
 import { formatInZone, zonedDateTime, zonedMonthRange } from "@/lib/time"
 import { countAppointmentsInMonth } from "@/lib/usage"
 import { isWithinLimit } from "@/lib/constants/plans"
@@ -142,8 +142,7 @@ export async function moveMyAppointmentAction(
   await Promise.allSettled([
     sendClientConfirmationEmail({
       ...emailParams(moved),
-      manageUrl: manageUrl(appointment.id),
-      calendarUrl: calendarFileUrl(appointment.id),
+      ...clientLinks(appointment.id),
       kind: "rescheduled",
     }),
     sendProfessionalChangeEmail({

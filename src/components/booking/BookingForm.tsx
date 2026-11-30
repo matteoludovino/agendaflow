@@ -22,8 +22,8 @@ interface BookingFormProps {
 interface SuccessData {
   clientName: string
   clientEmail: string
-  manageUrl: string
-  calendarUrl: string
+  manageUrl?: string
+  calendarUrl?: string
 }
 
 export function BookingForm({

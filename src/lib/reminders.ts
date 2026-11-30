@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/prisma"
 import { PLANS } from "@/lib/constants/plans"
 import { sendReminderEmail } from "@/lib/email"
-import { calendarFileUrl, manageUrl } from "@/lib/manage-link"
+import { clientLinks } from "@/lib/manage-link"
 
 const HOUR = 3_600_000
 
@@ -54,8 +54,7 @@ export async function sendDueReminders(
       servicePriceCents: appointment.priceCents,
       startAt: appointment.startAt,
       timezone: appointment.professional.timezone,
-      manageUrl: manageUrl(appointment.id),
-      calendarUrl: calendarFileUrl(appointment.id),
+      ...clientLinks(appointment.id),
     })
     if (ok) {
       sent++
