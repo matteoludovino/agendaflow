@@ -19,7 +19,8 @@
     "test": "vitest run",
     "test:unit": "vitest run --project unit",
     "test:integration": "vitest run --project integration",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "docs:gif": "playwright test -c playwright.capture.config.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.11.3",
